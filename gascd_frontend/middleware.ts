@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { headers } from 'next/headers';
 import { auth } from '@/lib/auth';
+import { consumeRateLimit } from '@/lib/rate-limit';
+import { rateLimitsEnabled, userPolicy } from '@/lib/rate-limit-config';
+import { rateLimitResponse, rateLimitUnavailable } from '@/lib/rate-limit-http';
+import { trustedClientIp } from '@/lib/auth-rate-limit';
 
 export async function middleware(request: NextRequest) {
   // nextUrl.pathname excludes the basePath, so this is <basePath>/admin[/...]
@@ -17,7 +20,6 @@ export async function middleware(request: NextRequest) {
   if (!session) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
-  return NextResponse.next();
 }
 
 /**
