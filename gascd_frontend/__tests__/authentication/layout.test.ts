@@ -16,6 +16,7 @@ import {
   mockSessionNoConsent,
   mockSessionNoTerms,
   mockSessionLAUser,
+  mockSessionLAUserNoName,
 } from '@/test-utils/test-utils';
 
 vi.mock('server-only', () => ({
@@ -97,6 +98,20 @@ describe('Auth Layout', () => {
     expect(mockedRedirect).not.toHaveBeenCalled();
     const renderedMarkup = renderToStaticMarkup(response);
     expect(renderedMarkup).toContain('Mock Component');
+  });
+
+  test('redirects LA users without a first name to the name page', async () => {
+    mockGetSession.mockResolvedValue(mockSessionLAUserNoName);
+    await AuthLayout({ children: mockChildren });
+    expect(mockedRedirect).toHaveBeenCalledWith('/your-name');
+  });
+
+  test('asks for terms before the name', async () => {
+    mockGetSession.mockResolvedValue({
+      user: { ...mockSessionLAUserNoName.user, termsAccepted: null },
+    } as any);
+    await AuthLayout({ children: mockChildren });
+    expect(mockedRedirect).toHaveBeenCalledWith('/accept-terms');
   });
 
   test('content is rendered for LA users by default', async () => {

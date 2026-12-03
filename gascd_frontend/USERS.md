@@ -94,7 +94,8 @@ The app extends the Better Auth user model with service-specific fields.
 Defined in [`src/lib/auth.ts`](./src/lib/auth.ts):
 
 - `registeredEmail`: expected email for access checks
-- `registeredName`: original registered/imported name
+- `registeredName`: the user's display name (read as `registeredName ?? name`). Set at import/invite; when `firstName` and `lastName` are set it is kept as `"firstName lastName"`. Self-service LA users start with their email here until they give their name
+- `firstName` and `lastName`: the user's first and last name, where known. Set by the import script when the CSV has `first_name` and `last_name`, or by the user on the "What is your name?" page (`/your-name`). Also read by the admin app
 - `source`: where the user record came from
 - `locationType`: one of `Care provider`, `Care provider location`, or `LA`
 - `locationId`: the user’s primary organisation or location ID, including comma-separated support for multiple IDs
@@ -137,6 +138,7 @@ Relevant code:
 Once a user has passed the registration check, protected routes still require:
 
 - terms accepted
+- for local authority users (`locationType` `LA`), a first name: LA users without `firstName` are sent to `/your-name` ("What is your name?"), which saves `firstName`, `lastName` and `registeredName`. Self-service LA sign-up only gets the email from One Login, so this collects the name on first sign-in. Care provider users are not asked, as their names come from CQC data
 - marketing consent explicitly set to `true` or `false`
 - a selected location
 
@@ -158,7 +160,8 @@ During private beta, real users are expected to be pre-invited and created in th
 The import script:
 
 - reads users from CSV
-- validates required fields
+- validates required fields: `email`, `location_id`, `location_type`, `source`, and either `name` or both `first_name` and `last_name`
+- when `first_name` and `last_name` are given, saves them as `firstName` and `lastName` and sets `name` / `registeredName` to `"first_name last_name"`
 - prevents duplicate emails
 - restricts `locationType` to `Care provider`, `Care provider location`, or `LA`
 - creates Better Auth user records directly in the `user` table

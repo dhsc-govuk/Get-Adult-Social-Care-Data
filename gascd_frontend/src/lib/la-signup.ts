@@ -44,6 +44,8 @@ export function buildLaUserFields(email: string): LaUserFields | null {
     selectedLocationId: match.location_id,
     locationType: LA_USER_TYPE,
     registeredEmail: emailLower,
+    // One Login only gives us the email. firstName / lastName are left unset,
+    // so the /your-name gate asks for the name on first sign-in.
     registeredName: emailLower,
     source: LA_SELF_SERVICE_SOURCE,
     role: 'member',

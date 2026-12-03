@@ -44,6 +44,12 @@ describe('buildLaUserFields', () => {
     expect(fields?.analyticsId.length).toBeGreaterThan(0);
   });
 
+  it('leaves first and last name unset so the name is asked on first sign-in', () => {
+    const fields = buildLaUserFields('officer@barnet.gov.uk');
+    expect(fields).not.toHaveProperty('firstName');
+    expect(fields).not.toHaveProperty('lastName');
+  });
+
   it('returns null for a domain that is not allowed', () => {
     expect(buildLaUserFields('someone@example.com')).toBeNull();
     expect(buildLaUserFields('someone@edgehealth.co.uk')).toBeNull();

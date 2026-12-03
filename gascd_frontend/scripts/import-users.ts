@@ -10,6 +10,7 @@ import {
   lookUpCodes,
   unknownCodes,
 } from './importUserGrants';
+import { namesForRow } from './importUserNames';
 
 import { parse } from 'csv-parse/sync';
 import * as fs from 'fs';
@@ -32,13 +33,10 @@ const USER_DATABASE_NAME = 'user';
 
 // Expected CSV headers:
 // name,email,location_id,location_type,source
-const REQUIRED_FIELDS = [
-  'name',
-  'email',
-  'location_id',
-  'location_type',
-  'source',
-];
+// Optional: first_name,last_name. When both are given they are saved as firstName and
+// lastName, and name / registeredName become "first_name last_name". Each row needs
+// either name or both first_name and last_name.
+const REQUIRED_FIELDS = ['email', 'location_id', 'location_type', 'source'];
 const ALLOWED_LOCATION_TYPES = [
   'Care provider',
   'Care provider location',
@@ -112,6 +110,11 @@ async function run() {
         import_errors = true;
       }
     }
+    const names = namesForRow(row);
+    if (!names.ok) {
+      console.error('Invalid name: ', email_redacted, names.error, rowcount);
+      import_errors = true;
+    }
     if (!ALLOWED_LOCATION_TYPES.includes(row.location_type)) {
       console.error(
         'Invalid location type: ',
@@ -145,7 +148,12 @@ async function run() {
     throw new Error('Errors found in CSV. Fix and re-run');
   }
 
-  for (const row of records) {
+  for (const csvRow of records) {
+    // Validated above
+    const names = namesForRow(csvRow);
+    if (!names.ok) throw new Error(names.error);
+    const { name, firstName, lastName } = names.names;
+    const row = { ...csvRow, name };
     const userdetails_redacted = `${redactUserInfo(row.name)} (${redactUserInfo(row.email)})`;
     const userid = generateId();
     const now = new Date();
@@ -171,8 +179,10 @@ async function run() {
         .values({
           id: userid,
           analyticsId: generateAnalyticsId(),
-          name: row.name,
-          registeredName: row.name,
+          name,
+          registeredName: name,
+          firstName,
+          lastName,
           email: row.email,
           registeredEmail: row.email,
           emailVerified: 1,
