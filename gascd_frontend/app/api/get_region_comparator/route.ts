@@ -1,12 +1,11 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
 import { getAPIClient } from '@/data/dataAPI';
-import { withDataApiErrors } from '@/lib/data-api-errors';
 import { getCurrentUser, isUserRegistered } from '@/lib/permissions';
 import { getDefaultLocations } from '@/data/locations';
 import logger from '@/utils/logger';
 
 // Every LA in the user's region, their own included, offered as a ready-made comparator group
-export async function handleGET() {
+export async function GET() {
   const user = await getCurrentUser();
   if (!user || !isUserRegistered(user)) {
     return NextResponse.json({ error: `No user` }, { status: 401 });
@@ -20,12 +19,12 @@ export async function handleGET() {
     return NextResponse.json({ error: 'No region for user' }, { status: 500 });
   }
 
-  const client = getAPIClient(
-    AbortSignal.any([req.signal, AbortSignal.timeout(30000)])
+  const { data } = await getAPIClient().GET(
+    '/metric_locations/regions/{code}',
+    {
+      params: { path: { code: region.location_code } },
+    }
   );
-  const { data } = await client.GET('/metric_locations/regions/{code}', {
-    params: { path: { code: region.location_code } },
-  });
   if (!data?.local_authorities) {
     logger.error(`No LAs found for ${region.location_code}`);
     return NextResponse.json(
@@ -41,5 +40,3 @@ export async function handleGET() {
       .filter((code) => code),
   });
 }
-
-export const GET = withDataApiErrors(handleGET);
