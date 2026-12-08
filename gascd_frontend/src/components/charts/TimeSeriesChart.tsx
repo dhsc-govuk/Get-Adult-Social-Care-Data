@@ -1,6 +1,6 @@
 'use client';
 import React, { useMemo } from 'react';
-import { Layout, Data, ScatterData } from 'plotly.js';
+import { Layout, LayoutAxis, Data, ScatterData } from 'plotly.js';
 import dynamic from 'next/dynamic';
 import { usePlotlyResize } from './usePlotlyResize';
 import { metricFormat } from '@/config/metrics';
@@ -49,6 +49,9 @@ interface TimeSeriesChartProps {
   hoverDateFormat?: string;
   financialYear?: boolean;
 }
+// Under a fortnight between labels, they show the day as well as the month
+const DAY_LABELS_MAX_GAP_MS = 15 * 24 * 60 * 60 * 1000;
+
 const toFinancialYearLabel = (isoDate: string): string => {
   const yearEnd = new Date(isoDate).getUTCFullYear();
   return `${yearEnd - 1}-${yearEnd}`;
@@ -89,13 +92,28 @@ const TimeSeriesChart: React.FC<TimeSeriesChartProps> = ({
     financialYear ? toFinancialYearLabel(date) : date;
   const gapsBySeries = series.map((s) => findDataGaps(s.data));
   const hasGaps = gapsBySeries.some((gaps) => gaps.length > 0);
+  const formatValue = (value: number) =>
+    `<b>${yPrefix}${value.toLocaleString('en-GB', {
+      minimumFractionDigits: decimalPoints,
+      maximumFractionDigits: decimalPoints,
+    })}${ySuffix}</b>`;
 
   // 1. Transform props into Plotly Data Traces
   const chartData: Data[] = useMemo(() => {
     const traces = series.map((s, index) => {
+      // Hovering in a gap would show the nearest real value. Each missing day
+      // gets a hidden point instead, between two nulls so no line reaches it.
+      const points = s.data.flatMap((d): (DataPoint & { hidden?: true })[] => {
+        const gap = gapsBySeries[index].find(
+          ([from, to]) => d.date > from.date && d.date < to.date
+        );
+        return gap
+          ? [d, { date: d.date, value: gap[0].value, hidden: true }, d]
+          : [d];
+      });
       // Create separate arrays for X and Y as Plotly expects
-      const xValues = s.data.map((d) => toX(d.date));
-      const yValues = s.data.map((d) => d.value);
+      const xValues = points.map((d) => toX(d.date));
+      const yValues = points.map((d) => d.value);
 
       const trace: Partial<ScatterData> = {
         type: 'scatter',
@@ -109,8 +127,13 @@ const TimeSeriesChart: React.FC<TimeSeriesChartProps> = ({
           width: s.comparator ? 4 : 5,
           dash: s.comparator ? 'dash' : 'solid',
         },
-        // The date is the hover label's heading (xaxis.hoverformat), not repeated here
-        hovertemplate: `<b>${yPrefix}%{y:,.${decimalPoints}f}${ySuffix}</b><extra></extra>`,
+        // The date is the hover label's heading (unifiedhovertitle), not
+        // repeated here. Text, as a hovertemplate cannot hide single points.
+        text: points.map((d) => (d.value === null ? '' : formatValue(d.value))),
+        // Plotly takes one value per point here, which its types do not allow
+        hoverinfo: points.map((d) =>
+          d.hidden ? 'none' : 'text'
+        ) as unknown as ScatterData['hoverinfo'],
       };
 
       return trace as Data;
@@ -134,20 +157,16 @@ const TimeSeriesChart: React.FC<TimeSeriesChartProps> = ({
           y: points.map((_, i) => from.value! + step * i),
           // The missing dates say the data is not available on hover. The real
           // dates at each end show only their value, from the series' own line.
-          // A hovertemplate would apply to every point, so this uses text.
           text: points.map(() => 'Data not available'),
-          // Plotly takes one value per point here, which its types do not allow
           hoverinfo: points.map((_, i) =>
-            i === 0 || i === last ? 'none' : 'x+text'
+            i === 0 || i === last ? 'none' : 'text'
           ) as unknown as ScatterData['hoverinfo'],
           name:
             series.length > 1
               ? `${s.name}: data not available`
               : 'Data not available',
-          // One legend entry per series, which shows or hides all its gaps,
-          // placed after the series' own entry
+          // One legend entry per series, which shows or hides all its gaps
           legendgroup: `missing-data-${index}`,
-          legendrank: 1001,
           showlegend: gapIndex === 0,
           line: {
             color: s.color || DEFAULT_COLORS[index % DEFAULT_COLORS.length],
@@ -158,8 +177,7 @@ const TimeSeriesChart: React.FC<TimeSeriesChartProps> = ({
       })
     );
 
-    // Gaps first: the end dates' hover label then keeps its date heading
-    return [...gapTraces, ...traces];
+    return [...traces, ...gapTraces];
   }, [series, financialYear]);
 
   const layout: Partial<Layout> = {
@@ -187,13 +205,25 @@ const TimeSeriesChart: React.FC<TimeSeriesChartProps> = ({
             tickvals: tickValues,
             ticktext: tickLabels,
           }
-        : {
-            tickformat: financialYear ? undefined : `${dateFormat}`, // Shows "Jan", "Feb", etc.
-            nticks:
-              !financialYear && dateFormat === '%b %y'
-                ? Math.ceil(series[series.length - 1].data.length / 48)
-                : series[series.length - 1].data.length, // uses last item in series which is usually national
-          }),
+        : !financialYear && dateFormat === '%b %y'
+          ? {
+              // Plotly spaces the labels to fit the width, so they do not
+              // overlap, and they show the day when close together
+              tickformatstops: [
+                {
+                  dtickrange: [null, DAY_LABELS_MAX_GAP_MS],
+                  value: '%-d %b %y',
+                },
+                {
+                  dtickrange: [DAY_LABELS_MAX_GAP_MS, null],
+                  value: dateFormat,
+                },
+              ],
+            }
+          : {
+              tickformat: financialYear ? undefined : `${dateFormat}`, // Shows "Jan", "Feb", etc.
+              nticks: series[series.length - 1].data.length, // uses last item in series which is usually national
+            }),
       tickfont: {
         family: '"GDS Transport", Arial, sans-serif',
         size: 14,
@@ -202,8 +232,14 @@ const TimeSeriesChart: React.FC<TimeSeriesChartProps> = ({
       tickangle: financialYear ? 45 : undefined,
       automargin: financialYear,
       fixedrange: true, // prevents zooming
-      // Heading of the hover label. Financial years are already labels
-      hoverformat: financialYear ? undefined : hoverDateFormat,
+      // Heading of the hover label, set here as Plotly otherwise takes it from
+      // the first point hovered, which can be a hidden one. Financial years
+      // are already labels. Plotly's types do not include it yet.
+      ...({
+        unifiedhovertitle: {
+          text: financialYear ? '%{x}' : `%{x|${hoverDateFormat}}`,
+        },
+      } as Partial<LayoutAxis>),
     },
     yaxis: {
       showgrid: true, // Keep horizontal grid lines

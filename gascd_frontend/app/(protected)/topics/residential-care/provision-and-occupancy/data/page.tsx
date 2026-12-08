@@ -76,7 +76,6 @@ const GROUPED_BED_TYPE_ROWS: MetricId[] = [
 const CARE_HOME_RESIDENTIAL_CATEGORY = 'residential';
 
 // Time period options for the bed numbers over time chart, by number of months
-const TREND_PERIOD_FILTER_KEY = 'single-type-chart-period';
 const TREND_PERIOD_OPTIONS: Record<string, string> = {
   '3': '3 months',
   '6': '6 months',
@@ -203,6 +202,7 @@ export default function ProvisionAndOccupancyPage() {
     useState<Population>('adults');
   const [groupedTablePopulation, setGroupedTablePopulation] =
     useState<Population>('adults');
+  const [trendPeriod, setTrendPeriod] = useState(DEFAULT_TREND_PERIOD);
   const numbersMetricId = withPopulation(
     numbersTableMetricId,
     numbersPopulation
@@ -997,7 +997,7 @@ export default function ProvisionAndOccupancyPage() {
 
   useEffect(() => {
     updateTypesChartMetrics();
-  }, [bedTypeOverTimeData]);
+  }, [bedTypeOverTimeData, trendPeriod]);
 
   const [timeData, setTimedata] = useState<Series[]>([]);
   // The dates in the chosen time period, which the heading and note describe
@@ -1026,8 +1026,6 @@ export default function ProvisionAndOccupancyPage() {
 
     const metric_id = header.metric_id;
     const name = header.filter_bedtype;
-    const period =
-      localStorage.getItem(TREND_PERIOD_FILTER_KEY) ?? DEFAULT_TREND_PERIOD;
     // Filter to the current metric ID, for the LA only
     const metric_items = bedTypeOverTimeData.filter(
       (item) => item.metric_id === metric_id
@@ -1050,7 +1048,10 @@ export default function ProvisionAndOccupancyPage() {
     });
     series.push({
       name: name,
-      data: period === 'all' ? values : lastMonths(values, Number(period)),
+      data:
+        trendPeriod === 'all'
+          ? values
+          : lastMonths(values, Number(trendPeriod)),
     });
     return series;
   };
@@ -1567,6 +1568,30 @@ export default function ProvisionAndOccupancyPage() {
           graph={
             <>
               <SectionControls
+                extraControls={
+                  <div className="govuk-form-group">
+                    <label
+                      className="govuk-label govuk-!-font-weight-bold"
+                      htmlFor="graph-4-period-select"
+                    >
+                      Time period
+                    </label>
+                    <select
+                      id="graph-4-period-select"
+                      className="govuk-select"
+                      value={trendPeriod}
+                      onChange={(event) => setTrendPeriod(event.target.value)}
+                    >
+                      {Object.entries(TREND_PERIOD_OPTIONS).map(
+                        ([value, label]) => (
+                          <option key={value} value={value}>
+                            {label}
+                          </option>
+                        )
+                      )}
+                    </select>
+                  </div>
+                }
                 filters={
                   <FilterRadioGroup
                     key={trendsFilterSync.key}
@@ -1574,10 +1599,6 @@ export default function ProvisionAndOccupancyPage() {
                     filterType="single-type-chart-metric"
                     filterLabel="Bed type"
                     filters={bedTypeRowHeadersDefault}
-                    secondaryFilterType={TREND_PERIOD_FILTER_KEY}
-                    secondaryFilterLabel="Time period"
-                    secondaryFilters={TREND_PERIOD_OPTIONS}
-                    secondaryDefault={DEFAULT_TREND_PERIOD}
                     updateMethod={() => {
                       updateTypesChartMetrics();
                       trendsFilterSync.announce();
