@@ -1,4 +1,9 @@
-import { transformSeriesData } from '@/utils/timeseries';
+import {
+  findDataGaps,
+  lastMonths,
+  missingDataNote,
+  transformSeriesData,
+} from '@/utils/timeseries';
 
 describe('transformSeriesData', () => {
   it('should correctly map daily values to consecutive dates', () => {
@@ -96,5 +101,86 @@ describe('transformSeriesData', () => {
       );
     };
     expect(error_func).toThrow('Unknown series frequency: Monthly');
+  });
+});
+
+describe('findDataGaps', () => {
+  const point = (date: string, value: number | null) => ({ date, value });
+
+  it('returns the points either side of each run of missing values', () => {
+    const points = [
+      point('2026-07-30', 1),
+      point('2026-07-31', 2),
+      point('2026-08-01', null),
+      point('2026-08-02', null),
+      point('2026-08-03', 3),
+      point('2026-08-04', null),
+      point('2026-08-05', 4),
+    ];
+
+    expect(findDataGaps(points)).toEqual([
+      [point('2026-07-31', 2), point('2026-08-03', 3)],
+      [point('2026-08-03', 3), point('2026-08-05', 4)],
+    ]);
+  });
+
+  it('ignores missing values at the start and end of the series', () => {
+    const points = [
+      point('2026-04-29', null),
+      point('2026-04-30', 1),
+      point('2026-05-01', 2),
+      point('2026-05-02', null),
+    ];
+
+    expect(findDataGaps(points)).toEqual([]);
+  });
+
+  it('treats zero as data, not a gap', () => {
+    const points = [point('2026-05-01', 1), point('2026-05-02', 0)];
+
+    expect(findDataGaps(points)).toEqual([]);
+  });
+});
+
+describe('missingDataNote', () => {
+  it('says between which dates data is not available', () => {
+    const points = [
+      { date: '2026-07-31', value: 10 },
+      { date: '2026-08-01', value: null },
+      { date: '2026-08-02', value: 12 },
+      { date: '2026-08-03', value: null },
+      { date: '2026-08-04', value: 14 },
+    ];
+
+    expect(missingDataNote(points)).toBe(
+      'Data is not available between 31 July 2026 and 2 August 2026. Data is not available between 2 August 2026 and 4 August 2026.'
+    );
+  });
+
+  it('is empty when nothing is missing', () => {
+    expect(missingDataNote([{ date: '2026-07-31', value: 10 }])).toBe('');
+  });
+});
+
+describe('lastMonths', () => {
+  const points = [
+    { date: '2025-12-07', value: 1 },
+    { date: '2025-12-08', value: 2 },
+    { date: '2026-09-07', value: 3 },
+    { date: '2026-09-08', value: 4 },
+    { date: '2026-12-07', value: 5 },
+  ];
+
+  it('keeps the months up to the latest date, not today', () => {
+    expect(lastMonths(points, 12).map((p) => p.value)).toEqual([2, 3, 4, 5]);
+    expect(lastMonths(points, 3).map((p) => p.value)).toEqual([4, 5]);
+  });
+
+  it('keeps everything when the series is shorter than the period', () => {
+    expect(lastMonths(points, 24)).toEqual(points);
+  });
+
+  it('handles an empty series', () => {
+    expect(lastMonths([], 12)).toEqual([]);
   });
 });

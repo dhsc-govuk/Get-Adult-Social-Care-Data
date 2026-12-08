@@ -134,8 +134,8 @@ LOCATIONS = {
 
 DATE_RANGES = {
     'Daily': {
-        'start': date(2024, 1, 1),
-        'end': date(2024, 2, 1),
+        'start': date(2023, 12, 8),
+        'end': date(2026, 12, 7),
     },
     'Monthly': {
         'start': date(2023, 1, 1),
@@ -157,4 +157,9 @@ DATE_RANGES = {
         'start': date(2025,1,1),
         'end': date(2045,1,1),
     }
+}
+
+DAILY_GAP = {
+    'start': date(2026, 8, 1),
+    'end': date(2026, 8, 31),
 }

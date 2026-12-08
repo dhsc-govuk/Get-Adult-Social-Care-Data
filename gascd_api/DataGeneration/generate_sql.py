@@ -1,6 +1,7 @@
 import hashlib
 import random
-from configs.metric_config import METRIC_DEFINITIONS, LOCATIONS, DATE_RANGES, LOCATION_ORDER, LOCATION_DATA, LOCATION_BOUNDS
+from configs.metric_config import METRIC_DEFINITIONS, LOCATIONS, DATE_RANGES, DAILY_GAP, LOCATION_ORDER, LOCATION_DATA, LOCATION_BOUNDS
+from datetime import timedelta
 
 def generate_sql(table_name, records):
     column_names = sorted(records[0].keys())
@@ -59,15 +60,49 @@ def generate_deterministic_seed(*args):
 
     return int(hash_object.hexdigest()[:8], 16)
 
-def generate_time_series(metric_group, metric, location_code, count, data_range):
+def generate_time_series(metric_group, metric, location_code, count, data_range, frequency):
     min_val, max_val = data_range
     seed = generate_deterministic_seed(metric_group, metric, location_code)
 
     rng = random.Random(seed)
+    if frequency == 'Daily':
+        return generate_daily_series(rng, min_val, max_val, count)
     if max_val.is_integer():
         return [rng.randint(int(min_val), int(max_val)) for _ in range(count)]
 
     return [rng.randint(int(min_val*100), int(max_val*100))/100 for _ in range(count)]
+
+def generate_daily_series(rng, min_val, max_val, count):
+    is_integer = max_val.is_integer()
+    spread = max_val - min_val
+    unit = max(1, spread * 0.003) if is_integer else spread / 100
+    start = rng.uniform(min_val + spread * 0.6, max_val - spread * 0.1)
+    value = start
+    bump_days = 0
+    bump = 0
+    series = []
+    for _ in range(count):
+        shown = value + (bump if bump_days > 0 else 0)
+        shown = min(max(shown, min_val), max_val)
+        series.append(round(shown) if is_integer else round(shown, 2))
+        bump_days -= 1
+        if bump_days <= 0 and rng.random() < 0.03:
+            bump_days = 2
+            bump = rng.choice([-1, 1]) * rng.randint(3, 6) * unit
+        roll = rng.random()
+        if roll < 0.4:
+            step = 0
+        elif roll < 0.9:
+            step = rng.choice([-1, 1])
+        else:
+            step = rng.choice([-1, 1]) * rng.randint(2, 4)
+        value += step * unit + (start - value) * 0.02
+        value = min(max(value, min_val), max_val)
+    return series
+
+def add_daily_gap(time_series, start_date):
+    return [None if DAILY_GAP['start'] <= start_date + timedelta(days=i) <= DAILY_GAP['end'] else value
+            for i, value in enumerate(time_series)]
 
 def generate_records_for_metric(metric_group, metric, data, idx):
     frequency = data['metric_date_type']
@@ -79,7 +114,9 @@ def generate_records_for_metric(metric_group, metric, data, idx):
     records = []
     for location_type in location_types:
         for location_data in LOCATIONS[location_type]:
-            time_series = generate_time_series(metric_group, metric, location_data['code'], datapoint_count, data['data_point_range'])
+            time_series = generate_time_series(metric_group, metric, location_data['code'], datapoint_count, data['data_point_range'], frequency)
+            if frequency == 'Daily':
+                time_series = add_daily_gap(time_series, start_date)
             record = generate_time_series_record(metric_group, idx, metric, location_data['code'], location_type, start_date, end_date, time_series)
             records.append(record)
             idx += 1
@@ -94,7 +131,7 @@ def generate_time_series_record(table_name, record_idx, metric_code, location_co
         "location_type": f"'{location_type}'",
         "start_date": f"'{format_date(start_date)}'",
         "end_date": f"'{format_date(end_date)}'",
-        "time_series": f"ARRAY [{', '.join(str(x) for x in time_series)}]",
+        "time_series": f"ARRAY [{', '.join('NULL' if x is None else str(x) for x in time_series)}]",
         "latest_value": time_series[-1],
         "loaded_datetime": "CURRENT_TIMESTAMP"
     }

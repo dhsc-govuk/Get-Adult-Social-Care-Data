@@ -1,4 +1,5 @@
 import { Indicator } from '@/data/interfaces/Indicator';
+import IndicatorService from '@/services/indicator/IndicatorService';
 
 export interface SeriesPoint {
   date: string;
@@ -77,4 +78,53 @@ export const transformSeriesData = (
   } else {
     throw new Error('Unknown series frequency: ' + series_frequency);
   }
+};
+
+/**
+ * Finds the runs of missing values inside a series, returning the points with
+ * data either side of each one. Missing values before the first point or after
+ * the last are not gaps: the series simply starts later or ends earlier.
+ */
+export const findDataGaps = <T extends { value: number | null }>(
+  points: T[]
+): [T, T][] => {
+  const gaps: [T, T][] = [];
+  let lastWithData: T | undefined;
+  let missingSinceLast = false;
+  for (const point of points) {
+    if (point.value === null) {
+      missingSinceLast = true;
+      continue;
+    }
+    if (missingSinceLast && lastWithData) gaps.push([lastWithData, point]);
+    lastWithData = point;
+    missingSinceLast = false;
+  }
+  return gaps;
+};
+
+/** Says between which dates a series has no data, or '' if it has no gaps */
+export const missingDataNote = (
+  points: { date: string; value: number | null }[]
+): string =>
+  findDataGaps(points)
+    .map(
+      ([from, to]) =>
+        `Data is not available between ${IndicatorService.formatDate(from.date)} and ${IndicatorService.formatDate(to.date)}.`
+    )
+    .join(' ');
+
+/**
+ * Keeps the points in the last `months` months, counted back from the latest
+ * date in the series rather than today, as the data can lag behind. Expects
+ * points sorted by date.
+ */
+export const lastMonths = <T extends { date: string }>(
+  points: T[],
+  months: number
+): T[] => {
+  if (!points.length) return points;
+  const cutoff = new Date(points[points.length - 1].date);
+  cutoff.setUTCMonth(cutoff.getUTCMonth() - months);
+  return points.filter((point) => new Date(point.date) > cutoff);
 };

@@ -4,6 +4,7 @@ import { Layout, Data, ScatterData } from 'plotly.js';
 import dynamic from 'next/dynamic';
 import { usePlotlyResize } from './usePlotlyResize';
 import { metricFormat } from '@/config/metrics';
+import { findDataGaps } from '@/utils/timeseries';
 
 // Skip any SSR compilation for plotly
 const Plotly = dynamic(() => import('react-plotly.js'), { ssr: false });
@@ -44,7 +45,7 @@ interface TimeSeriesChartProps {
    */
   tickValues?: string[];
   tickLabels?: string[];
-  /** Date shown in the hover label, defaults to the full date */
+  /** Date at the top of the hover label, defaults to the full date */
   hoverDateFormat?: string;
   financialYear?: boolean;
 }
@@ -84,13 +85,16 @@ const TimeSeriesChart: React.FC<TimeSeriesChartProps> = ({
     '#27a0cc',
   ];
 
+  const toX = (date: string) =>
+    financialYear ? toFinancialYearLabel(date) : date;
+  const gapsBySeries = series.map((s) => findDataGaps(s.data));
+  const hasGaps = gapsBySeries.some((gaps) => gaps.length > 0);
+
   // 1. Transform props into Plotly Data Traces
   const chartData: Data[] = useMemo(() => {
-    return series.map((s, index) => {
+    const traces = series.map((s, index) => {
       // Create separate arrays for X and Y as Plotly expects
-      const xValues = s.data.map((d) =>
-        financialYear ? toFinancialYearLabel(d.date) : d.date
-      );
+      const xValues = s.data.map((d) => toX(d.date));
       const yValues = s.data.map((d) => d.value);
 
       const trace: Partial<ScatterData> = {
@@ -105,20 +109,65 @@ const TimeSeriesChart: React.FC<TimeSeriesChartProps> = ({
           width: s.comparator ? 4 : 5,
           dash: s.comparator ? 'dash' : 'solid',
         },
-        hovertemplate: financialYear
-          ? `<b>${yPrefix}%{y:,.${decimalPoints}f}${ySuffix}</b><extra></extra>`
-          : `<b>${yPrefix}%{y:,.${decimalPoints}f}${ySuffix}</b><br>%{x|${hoverDateFormat}}<extra></extra>`,
+        // The date is the hover label's heading (xaxis.hoverformat), not repeated here
+        hovertemplate: `<b>${yPrefix}%{y:,.${decimalPoints}f}${ySuffix}</b><extra></extra>`,
       };
 
       return trace as Data;
     });
-  }, [series, financialYear, hoverDateFormat]);
+
+    // Each gap is one dotted line from the last date with data to the next, so
+    // the gap does not look like a fault. Pages explain it with missingDataNote.
+    // One line, not several, as overlapping dots look thicker.
+    const gapTraces = series.flatMap((s, index) =>
+      gapsBySeries[index].map(([from, to], gapIndex): Data => {
+        const points = s.data.filter(
+          (d) => d.date >= from.date && d.date <= to.date
+        );
+        const last = points.length - 1;
+        const step = (to.value! - from.value!) / last;
+        return {
+          type: 'scatter',
+          // A line, not markers, so the hover label shows a dotted line
+          mode: 'lines',
+          x: points.map((d) => toX(d.date)),
+          y: points.map((_, i) => from.value! + step * i),
+          // The missing dates say the data is not available on hover. The real
+          // dates at each end show only their value, from the series' own line.
+          // A hovertemplate would apply to every point, so this uses text.
+          text: points.map(() => 'Data not available'),
+          // Plotly takes one value per point here, which its types do not allow
+          hoverinfo: points.map((_, i) =>
+            i === 0 || i === last ? 'none' : 'x+text'
+          ) as unknown as ScatterData['hoverinfo'],
+          name:
+            series.length > 1
+              ? `${s.name}: data not available`
+              : 'Data not available',
+          // One legend entry per series, which shows or hides all its gaps,
+          // placed after the series' own entry
+          legendgroup: `missing-data-${index}`,
+          legendrank: 1001,
+          showlegend: gapIndex === 0,
+          line: {
+            color: s.color || DEFAULT_COLORS[index % DEFAULT_COLORS.length],
+            width: 3,
+            dash: 'dot',
+          },
+        };
+      })
+    );
+
+    // Gaps first: the end dates' hover label then keeps its date heading
+    return [...gapTraces, ...traces];
+  }, [series, financialYear]);
 
   const layout: Partial<Layout> = {
     // Legend positioned above the chart, horizontal
     showlegend: true,
     legend: {
-      orientation: `${series.length < 6 ? 'v' : 'h'}`,
+      // In a row when there is a gap, so its entry sits beside the series'
+      orientation: series.length < 6 && !hasGaps ? 'v' : 'h',
       yanchor: 'bottom',
       y: 1.05, // Push slightly above the plot area
       xanchor: 'left',
@@ -153,6 +202,8 @@ const TimeSeriesChart: React.FC<TimeSeriesChartProps> = ({
       tickangle: financialYear ? 45 : undefined,
       automargin: financialYear,
       fixedrange: true, // prevents zooming
+      // Heading of the hover label. Financial years are already labels
+      hoverformat: financialYear ? undefined : hoverDateFormat,
     },
     yaxis: {
       showgrid: true, // Keep horizontal grid lines

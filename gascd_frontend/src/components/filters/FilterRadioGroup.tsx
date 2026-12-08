@@ -16,6 +16,8 @@ type Props = {
   secondaryFilterLabel?: string;
   secondaryFilterHint?: string;
   secondaryFilters?: Object;
+  // The second group's default option, when it is not the first
+  secondaryDefault?: string;
   filterLabel: string;
   filters: Object;
   updateMethod: () => void;
@@ -28,6 +30,7 @@ const FilterRadioGroup: React.FC<Props> = ({
   secondaryFilterLabel,
   secondaryFilterHint,
   secondaryFilters,
+  secondaryDefault,
   filterLabel,
   filters,
   updateMethod,
@@ -44,7 +47,10 @@ const FilterRadioGroup: React.FC<Props> = ({
     string,
     string,
   ][];
+  const secondaryDefaultValue = secondaryDefault ?? secondaryOptions[0]?.[0];
   const [secondarySelected, setSecondarySelected] = useState<string>('');
+  // The applied second selection, shown with the active filters
+  const [secondaryApplied, setSecondaryApplied] = useState<string | null>(null);
 
   useEffect(() => {
     setLocalFilters();
@@ -74,7 +80,8 @@ const FilterRadioGroup: React.FC<Props> = ({
 
     if (hasSecondary) {
       const stored = localStorage.getItem(secondaryFilterType as string);
-      setSecondarySelected(stored ?? secondaryOptions[0]?.[0] ?? '');
+      setSecondarySelected(stored ?? secondaryDefaultValue ?? '');
+      setSecondaryApplied(stored);
     }
   };
 
@@ -94,6 +101,7 @@ const FilterRadioGroup: React.FC<Props> = ({
   const handleSubmit = () => {
     if (hasSecondary) {
       localStorage.setItem(secondaryFilterType as string, secondarySelected);
+      setSecondaryApplied(secondarySelected);
     }
     localStorage.setItem(filterType, JSON.stringify(selectedFilter));
     setShowFilters(false);
@@ -117,7 +125,8 @@ const FilterRadioGroup: React.FC<Props> = ({
   const clearFilters = () => {
     if (hasSecondary) {
       localStorage.removeItem(secondaryFilterType as string);
-      setSecondarySelected(secondaryOptions[0]?.[0] ?? '');
+      setSecondarySelected(secondaryDefaultValue ?? '');
+      setSecondaryApplied(null);
     }
     localStorage.removeItem(filterType);
     setDefaultFilter();
@@ -128,6 +137,18 @@ const FilterRadioGroup: React.FC<Props> = ({
     AnalyticsService.trackFilterRemove(
       selectedFilter?.metric_id ?? '',
       filterType
+    );
+  };
+
+  // Removes only the second selection, keeping the main one
+  const clearSecondaryFilter = () => {
+    localStorage.removeItem(secondaryFilterType as string);
+    setSecondarySelected(secondaryDefaultValue ?? '');
+    setSecondaryApplied(null);
+    updateMethod();
+    AnalyticsService.trackFilterRemove(
+      secondaryApplied ?? '',
+      secondaryFilterType as string
     );
   };
 
@@ -322,6 +343,16 @@ const FilterRadioGroup: React.FC<Props> = ({
               <span className="govuk-visually-hidden">Remove filter</span>
               {filterLabel}: {displayFilter}
             </button>
+            {secondaryApplied && (
+              <button
+                className="app-c-filter-summary__remove-filter govuk-link govuk-body-m"
+                onClick={() => clearSecondaryFilter()}
+              >
+                <span className="govuk-visually-hidden">Remove filter</span>
+                {secondaryFilterLabel}:{' '}
+                {(secondaryFilters as Record<string, string>)[secondaryApplied]}
+              </button>
+            )}
           </div>
           <div>
             <button

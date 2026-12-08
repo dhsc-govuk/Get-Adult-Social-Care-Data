@@ -20,6 +20,7 @@ import TimeSeriesChart, {
   DataPoint,
   Series,
 } from '@/components/charts/TimeSeriesChart';
+import { lastMonths, missingDataNote } from '@/utils/timeseries';
 import FilterRadioGroup from '@/components/filters/FilterRadioGroup';
 import { useFilterSync } from '@/components/filters/useFilterSync';
 import SectionControls from '@/components/data-components/SectionControls';
@@ -73,6 +74,17 @@ const GROUPED_BED_TYPE_ROWS: MetricId[] = [
 ];
 
 const CARE_HOME_RESIDENTIAL_CATEGORY = 'residential';
+
+// Time period options for the bed numbers over time chart, by number of months
+const TREND_PERIOD_FILTER_KEY = 'single-type-chart-period';
+const TREND_PERIOD_OPTIONS: Record<string, string> = {
+  '3': '3 months',
+  '6': '6 months',
+  '12': '12 months',
+  '24': '24 months',
+  all: 'All available data',
+};
+const DEFAULT_TREND_PERIOD = '12';
 
 const showCPLevelData = (user: User | null | undefined) => {
   return (
@@ -988,6 +1000,9 @@ export default function ProvisionAndOccupancyPage() {
   }, [bedTypeOverTimeData]);
 
   const [timeData, setTimedata] = useState<Series[]>([]);
+  // The dates in the chosen time period, which the heading and note describe
+  const shownBedTypeData = timeData[0]?.data ?? [];
+  const bedTypesMissingDataNote = missingDataNote(shownBedTypeData);
   // Generate time series chart data
   const updateTypesChartMetrics = () => {
     if (!bedTypeOverTimeData.length) return;
@@ -1011,6 +1026,8 @@ export default function ProvisionAndOccupancyPage() {
 
     const metric_id = header.metric_id;
     const name = header.filter_bedtype;
+    const period =
+      localStorage.getItem(TREND_PERIOD_FILTER_KEY) ?? DEFAULT_TREND_PERIOD;
     // Filter to the current metric ID, for the LA only
     const metric_items = bedTypeOverTimeData.filter(
       (item) => item.metric_id === metric_id
@@ -1033,7 +1050,7 @@ export default function ProvisionAndOccupancyPage() {
     });
     series.push({
       name: name,
-      data: values,
+      data: period === 'all' ? values : lastMonths(values, Number(period)),
     });
     return series;
   };
@@ -1557,6 +1574,10 @@ export default function ProvisionAndOccupancyPage() {
                     filterType="single-type-chart-metric"
                     filterLabel="Bed type"
                     filters={bedTypeRowHeadersDefault}
+                    secondaryFilterType={TREND_PERIOD_FILTER_KEY}
+                    secondaryFilterLabel="Time period"
+                    secondaryFilters={TREND_PERIOD_OPTIONS}
+                    secondaryDefault={DEFAULT_TREND_PERIOD}
                     updateMethod={() => {
                       updateTypesChartMetrics();
                       trendsFilterSync.announce();
@@ -1569,8 +1590,8 @@ export default function ProvisionAndOccupancyPage() {
                 {typesChartFilterName.toLowerCase()}) –{' '}
                 {locationNamesCP.LALabel}{' '}
                 <abbr title="local authority">LA</abbr>,{' '}
-                {IndicatorService.getEarliestDate(bedTypeOverTimeData)} to{' '}
-                {IndicatorService.getMostRecentDate(bedTypeOverTimeData)}
+                {shownBedTypeData.length > 0 &&
+                  `${IndicatorService.formatDate(shownBedTypeData[0].date)} to ${IndicatorService.formatDate(shownBedTypeData[shownBedTypeData.length - 1].date)}`}
               </h3>
               {(timeData.length > 0 && (
                 <div style={{ width: '100%', height: `500px` }}>
@@ -1578,11 +1599,14 @@ export default function ProvisionAndOccupancyPage() {
                     series={timeData}
                     // Every bed type option shares this format
                     metric={bedTypeChartHeaderDefault.metric_id}
+                    decimalPoints={0}
+                    hoverDateFormat="%-d %B %Y"
                   />
                 </div>
               )) || <p>Loading graph</p>}
               <p className="govuk-body">
                 Note: small numbers have been suppressed and will appear as zero
+                {bedTypesMissingDataNote && `. ${bedTypesMissingDataNote}`}
               </p>
               <p className="govuk-body">
                 {`Source: ${SOURCES.capacityTrackerWithOnsPopulationEstimates}`}

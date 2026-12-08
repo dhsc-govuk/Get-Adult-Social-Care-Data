@@ -107,3 +107,86 @@ describe('TimeSeriesChart comparator series', () => {
     expect(layout.yaxis.ticksuffix).toBe(suffix);
   });
 });
+
+describe('TimeSeriesChart missing data', () => {
+  const seriesWithGap = {
+    name: 'Test LA 1',
+    data: [
+      { date: '2026-07-31', value: 10 },
+      { date: '2026-08-01', value: null },
+      { date: '2026-08-02', value: null },
+      { date: '2026-08-03', value: 12 },
+    ],
+  };
+
+  const renderGap = () => {
+    render(
+      <TimeSeriesChart series={[seriesWithGap]} metric="total_population" />
+    );
+    return JSON.parse(screen.getByTestId('chart-data').textContent || '[]');
+  };
+
+  it('joins the dates either side of a gap with one dotted line', () => {
+    const data = renderGap();
+
+    // The gap first, then the series
+    expect(data).toHaveLength(2);
+    expect(data[1].name).toBe('Test LA 1');
+    expect(data[0].x).toEqual([
+      '2026-07-31',
+      '2026-08-01',
+      '2026-08-02',
+      '2026-08-03',
+    ]);
+    expect(data[0].y[0]).toBe(10);
+    expect(data[0].y[1]).toBeCloseTo(10.667);
+    expect(data[0].y[2]).toBeCloseTo(11.333);
+    expect(data[0].y[3]).toBe(12);
+    expect(data[0].mode).toBe('lines');
+    expect(data[0].line.dash).toBe('dot');
+  });
+
+  it('says data is not available only on the missing dates', () => {
+    const data = renderGap();
+
+    expect(data[0].text[1]).toBe('Data not available');
+    // The real dates at each end show only the series' value
+    expect(data[0].hoverinfo).toEqual(['none', 'x+text', 'x+text', 'none']);
+  });
+
+  it('adds the dotted line to the legend after the series', () => {
+    const data = renderGap();
+    const layout = JSON.parse(screen.getByTestId('chart-layout').textContent!);
+
+    expect(data[0].name).toBe('Data not available');
+    expect(data[0].showlegend).toBe(true);
+    // Ranked after the series, which keeps the default rank of 1000
+    expect(data[0].legendrank).toBeGreaterThan(1000);
+    expect(data[1].legendrank).toBeUndefined();
+    // In a row, like the other charts on the page, so it sits to the right
+    expect(layout.legend.orientation).toBe('h');
+  });
+});
+
+describe('TimeSeriesChart hover label', () => {
+  const series = [
+    { name: 'Test LA 1', data: [{ date: '2026-01-11', value: 1540 }] },
+  ];
+
+  it('heads the hover label with the date and shows only the value below', () => {
+    render(
+      <TimeSeriesChart
+        series={series}
+        metric="total_population"
+        decimalPoints={0}
+        hoverDateFormat="%-d %B %Y"
+      />
+    );
+
+    const data = JSON.parse(screen.getByTestId('chart-data').textContent!);
+    const layout = JSON.parse(screen.getByTestId('chart-layout').textContent!);
+
+    expect(layout.xaxis.hoverformat).toBe('%-d %B %Y');
+    expect(data[0].hovertemplate).toBe('<b>%{y:,.0f}</b><extra></extra>');
+  });
+});
