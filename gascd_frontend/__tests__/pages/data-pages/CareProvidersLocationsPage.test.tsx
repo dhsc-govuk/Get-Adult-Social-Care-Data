@@ -40,15 +40,18 @@ describe('CareProviderLocationsPage', () => {
       ).toBeInTheDocument();
     }
 
-    const dataBoxHeadings = [
-      'Number of adult social care providers',
-      'Inspected adult social care locations with a given rating across local authorities (LAs)',
-    ];
-    for (let dataBoxHeadingText of dataBoxHeadings) {
-      expect(
-        screen.getByRole('heading', { name: dataBoxHeadingText, level: 3 })
-      ).toBeInTheDocument();
-    }
+    expect(
+      screen.getByRole('heading', {
+        name: 'Number of adult social care providers',
+        level: 3,
+      })
+    ).toBeInTheDocument();
+    // The CQC ratings of each location are on the CQC ratings page
+    expect(
+      screen.queryByRole('heading', {
+        name: 'Inspected adult social care locations with a given rating across local authorities (LAs)',
+      })
+    ).not.toBeInTheDocument();
 
     const bodyTextElement = screen.getByText(
       /Data on care provision by service type and number of providers./i
@@ -62,15 +65,6 @@ describe('CareProviderLocationsPage', () => {
     expect(helpLink[0]).toHaveAttribute(
       'href',
       '/help/total-number-community-social-care-providers'
-    );
-
-    expect(
-      screen.getByRole('link', {
-        name: 'how CQC ratings and dates of latest inspection of adult social care locations are sourced',
-      })
-    ).toHaveAttribute(
-      'href',
-      '/help/cqc-ratings-and-dates-of-latest-inspection-of-adult-social-care-locations'
     );
 
     const tableElement = screen.getByRole('table');

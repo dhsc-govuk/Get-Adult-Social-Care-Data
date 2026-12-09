@@ -9,7 +9,7 @@ const CQCRatingsAndDatesOfLatestInspectionOfAdultSocialCareLocations: React.FC =
         <Layout
           title="CQC ratings and dates of latest inspection of adult social care locations"
           showLoginInformation={false}
-          backURL="/topics/residential-care/residential-care-providers/data"
+          backURL="/topics/quality-of-care/cqc-ratings/data"
           currentPage={
             'cqc ratings and dates of latest inspection of adult social care locations'
           }
