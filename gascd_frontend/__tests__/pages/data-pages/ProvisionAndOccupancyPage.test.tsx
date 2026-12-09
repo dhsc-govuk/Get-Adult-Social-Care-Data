@@ -140,6 +140,16 @@ describe('ProvisionAndOccupancyPage', () => {
       expect(screen.getByRole('table', { name: table })).toBeInTheDocument();
     }
   });
+
+  it('shows a time period dropdown for the trends chart, set to 12 months', () => {
+    render(<ProvisionAndOccupancyPage />);
+
+    const periodSelect = screen.getByRole('combobox', { name: 'Time period' });
+    expect(periodSelect).toHaveDisplayValue('12 months');
+    expect(
+      screen.getAllByRole('option').filter((o) => periodSelect.contains(o))
+    ).toHaveLength(5);
+  });
 });
 
 describe('ProvisionAndOccupancyPage', () => {
