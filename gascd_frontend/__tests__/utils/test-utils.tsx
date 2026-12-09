@@ -49,6 +49,17 @@ export const mockSessionLAUser: any = {
     locationId: 'testla1',
     access: { providerCodes: [], locationCodes: [], laCodes: ['testla1'] },
     selectedLocationId: 'testla1',
+    firstName: 'Test',
+    lastName: 'LA User',
+  },
+};
+
+// An LA user who signed up before we asked for names
+export const mockSessionLAUserNoName: any = {
+  user: {
+    ...mockSessionLAUser.user,
+    firstName: null,
+    lastName: null,
   },
 };
 

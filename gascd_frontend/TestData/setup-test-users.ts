@@ -18,6 +18,9 @@ interface TestUser {
   locationType: string;
   selectedLocationId?: string;
   selectedLocationCategory?: string;
+  // LA users are asked their name on first sign-in unless they have one
+  firstName?: string;
+  lastName?: string;
   // Users need a live grant to be let in
   grant: {
     scope_type: string;
@@ -58,6 +61,8 @@ const test_users: TestUser[] = [
   },
   {
     email: 'testla@testing.com',
+    firstName: 'Test',
+    lastName: 'LA User',
     locationType: 'LA',
     locationId: 'E08000025',
     grant: {
@@ -104,7 +109,12 @@ const setupTestUsers = async () => {
       .values({
         id,
         name: user.email,
-        registeredName: user.email,
+        registeredName:
+          user.firstName && user.lastName
+            ? `${user.firstName} ${user.lastName}`
+            : user.email,
+        firstName: user.firstName ?? null,
+        lastName: user.lastName ?? null,
         email: user.email,
         registeredEmail: user.email,
         emailVerified: 1,

@@ -62,6 +62,19 @@ const options = {
         required: false,
         input: false,
       },
+      // First and last name, where we have them (LA users are asked on first
+      // sign-in, see /your-name). registeredName is kept as "first last" so
+      // existing readers keep working. Also read by the admin app.
+      firstName: {
+        type: 'string',
+        required: false,
+        input: false,
+      },
+      lastName: {
+        type: 'string',
+        required: false,
+        input: false,
+      },
       // Where this user was created/imported from
       source: {
         type: 'string',
