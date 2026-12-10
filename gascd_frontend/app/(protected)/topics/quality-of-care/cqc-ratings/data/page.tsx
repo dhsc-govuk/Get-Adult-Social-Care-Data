@@ -11,6 +11,7 @@ import BackToTop from '@/components/data-components/BackToTop';
 import RelatedDataList from '@/components/data-components/RelatedDataList';
 import CategoryBreakdownSection from '@/components/data-components/CategoryBreakdownSection';
 import CqcRatingsByLaSection from '@/components/data-components/CqcRatingsByLaSection';
+import CqcLocationsSection from '@/components/data-components/CqcLocationsSection';
 import LocationService from '@/services/location/locationService';
 import IndicatorFetchService from '@/services/indicator/IndicatorFetchService';
 import IndicatorService from '@/services/indicator/IndicatorService';
@@ -40,6 +41,7 @@ import {
   noInspectedLocationsNote,
 } from '@/data/cqcMetrics';
 import { METRICS, NUM_CQC_UNINSPECTED_LOCATIONS } from '@/config/metrics';
+import { CQC_LOCATIONS_HELP_URL } from '@/data/cqcLocations';
 
 const COUNTRY_LABEL = 'England (national)';
 
@@ -387,6 +389,35 @@ export default function CQCRatingsPage() {
         comparator={comparator}
         benchmark={CQC_INSPECTION_STATUS_BENCHMARK}
       />
+      <CqcLocationsSection
+        id="5"
+        title={
+          <>
+            Inspected adult social care locations with a given rating across
+            local authorities (<abbr title="local authorities">LAs</abbr>)
+          </>
+        }
+        intro={
+          <p className="govuk-body-m">
+            Find out{' '}
+            <a
+              href={withBasePath(CQC_LOCATIONS_HELP_URL)}
+              className="govuk-link"
+            >
+              how CQC ratings and dates of latest inspection of adult social
+              care locations are sourced
+            </a>
+            .
+          </p>
+        }
+        tableNumber={5}
+        download={{
+          filename:
+            'inspected_adult_social_care_locations_with_a_given_rating.csv',
+          description:
+            'inspected adult social care locations with a given rating across local authorities (LAs)',
+        }}
+      />
       <DataIndicatorDetailsList>
         <DataLinkCard
           label="Number and percentage of inspected adult social care locations by CQC rating"
@@ -401,6 +432,13 @@ export default function CQCRatingsPage() {
           updateFrequency="Monthly updates"
           limitations={true}
           url={METRICS[NUM_CQC_LOCATIONS].helpUrl}
+        />
+        <DataLinkCard
+          label="CQC ratings and dates of latest inspection of adult social care locations"
+          sources="Care Quality Commission"
+          updateFrequency="Monthly updates"
+          limitations={true}
+          url={CQC_LOCATIONS_HELP_URL}
         />
       </DataIndicatorDetailsList>
 

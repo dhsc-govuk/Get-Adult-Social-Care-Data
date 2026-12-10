@@ -7,6 +7,7 @@ import {
   CQC_INSPECTION_STATUS_CATEGORIES,
   NUM_CQC_LOCATIONS,
 } from '@/data/cqcMetrics';
+import { CQC_LOCATIONS_HELP_URL } from '@/data/cqcLocations';
 
 // Mock out things we are not testing at the moment to prevent them making api requests
 vi.mock('@/components/common/buttons/logoutButton');
@@ -90,6 +91,7 @@ describe('CQCRatingsPage', () => {
       'CQC ratings of inspected adult social care locations by local authority',
       'Inspection status of adult social care locations',
       'Inspection status of adult social care locations by local authority',
+      'Inspected adult social care locations with a given rating across local authorities (LAs)',
     ]);
     expect(
       screen.getByRole('table', {
@@ -118,7 +120,7 @@ describe('CQCRatingsPage', () => {
     ).toHaveLength(5);
   });
 
-  it('shows the table first in the first section, the chart first in the second and fourth and no chart in the third', () => {
+  it('shows the table first in the first section, the chart first in the second and fourth and no chart in the third or fifth', () => {
     render(<CQCRatingsPage />);
 
     const tabs = screen
@@ -134,6 +136,8 @@ describe('CQCRatingsPage', () => {
       'Table',
       'Download',
       'Chart',
+      'Table',
+      'Download',
       'Table',
       'Download',
     ]);
@@ -180,6 +184,22 @@ describe('CQCRatingsPage', () => {
         name: /how the inspection status of adult social care locations is calculated/i,
       })
     ).toHaveLength(2);
+  });
+
+  it('shows the CQC rating of each location last', () => {
+    render(<CQCRatingsPage />);
+
+    expect(
+      screen.getByRole('link', {
+        name: 'how CQC ratings and dates of latest inspection of adult social care locations are sourced',
+      })
+    ).toHaveAttribute('href', CQC_LOCATIONS_HELP_URL);
+    // And in the data indicator details
+    expect(
+      screen.getByRole('link', {
+        name: 'CQC ratings and dates of latest inspection of adult social care locations',
+      })
+    ).toHaveAttribute('href', CQC_LOCATIONS_HELP_URL);
   });
 
   it('lists every CQC rating as a table row, with the total last', () => {
