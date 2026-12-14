@@ -4,14 +4,19 @@ import React from 'react';
 import { usePathname } from 'next/navigation';
 import { getSharingForHelpPage } from '@/data/sharingCategories';
 
+/**
+ * Each row's value is HTML rendered from the indicator's content file
+ * (`content/indicators/`). It is set straight onto the row's value, as the
+ * summary list's spacing only applies to the value's own children.
+ */
 type Props = {
   title: string;
-  whatThisMeasures: React.ReactNode;
-  source: React.ReactNode;
-  updateFrequency: React.ReactNode;
-  methodology: React.ReactNode;
-  limitations: React.ReactNode;
-  dataDefinitions?: React.ReactNode;
+  whatThisMeasures: string;
+  source: string;
+  updateFrequency: string;
+  methodology: string;
+  limitations: string;
+  dataDefinitions?: string;
 };
 
 const DataIndicatorDetails: React.FC<Props> = ({
@@ -21,7 +26,7 @@ const DataIndicatorDetails: React.FC<Props> = ({
   updateFrequency,
   methodology,
   limitations,
-  dataDefinitions = null,
+  dataDefinitions,
 }) => {
   // Resolved from the page's own route against the agreed list in
   // HELP_PAGE_SHARING, so every details page is categorised in one place
@@ -39,17 +44,26 @@ const DataIndicatorDetails: React.FC<Props> = ({
           <dl className="govuk-summary-list">
             <div className="govuk-summary-list__row">
               <dt className="govuk-summary-list__key">What this measures</dt>
-              <dd className="govuk-summary-list__value">{whatThisMeasures}</dd>
+              <dd
+                className="govuk-summary-list__value"
+                dangerouslySetInnerHTML={{ __html: whatThisMeasures }}
+              />
             </div>
 
             <div className="govuk-summary-list__row">
               <dt className="govuk-summary-list__key">Source</dt>
-              <dd className="govuk-summary-list__value">{source}</dd>
+              <dd
+                className="govuk-summary-list__value"
+                dangerouslySetInnerHTML={{ __html: source }}
+              />
             </div>
 
             <div className="govuk-summary-list__row">
               <dt className="govuk-summary-list__key">Update frequency</dt>
-              <dd className="govuk-summary-list__value">{updateFrequency}</dd>
+              <dd
+                className="govuk-summary-list__value"
+                dangerouslySetInnerHTML={{ __html: updateFrequency }}
+              />
             </div>
 
             {sharing && (
@@ -77,18 +91,27 @@ const DataIndicatorDetails: React.FC<Props> = ({
 
             <div className="govuk-summary-list__row">
               <dt className="govuk-summary-list__key">Methodology</dt>
-              <dd className="govuk-summary-list__value">{methodology}</dd>
+              <dd
+                className="govuk-summary-list__value"
+                dangerouslySetInnerHTML={{ __html: methodology }}
+              />
             </div>
 
             <div className="govuk-summary-list__row">
               <dt className="govuk-summary-list__key">Limitations</dt>
-              <dd className="govuk-summary-list__value">{limitations}</dd>
+              <dd
+                className="govuk-summary-list__value"
+                dangerouslySetInnerHTML={{ __html: limitations }}
+              />
             </div>
 
             {dataDefinitions && (
               <div className="govuk-summary-list__row">
                 <dt className="govuk-summary-list__key">Data definitions</dt>
-                <dd className="govuk-summary-list__value">{dataDefinitions}</dd>
+                <dd
+                  className="govuk-summary-list__value"
+                  dangerouslySetInnerHTML={{ __html: dataDefinitions }}
+                />
               </div>
             )}
           </dl>

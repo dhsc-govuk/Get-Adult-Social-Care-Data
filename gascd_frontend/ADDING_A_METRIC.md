@@ -61,7 +61,7 @@ Related metrics with a per 100,000 twin (the primary support reasons, the financ
 ## 3. Sharing and access
 
 - **Sharing category**: add the metric to `METRIC_SHARING_CATEGORIES` in `src/data/sharingCategories.ts`, using the category agreed in the GASCD Methodology spreadsheet. A metric missing from the list falls back to the most restrictive category.
-- **Help page**: add `app/(protected)/help/<slug>/page.tsx`, a card for it on `app/(protected)/service-information/data-indicator-details/page.tsx`, and an entry in `HELP_PAGE_SHARING` naming its sharing reason. A unit test checks every page on the indicator details page has an entry.
+- **Help page**: add a content file, `content/indicators/<slug>.md`, and an entry in `HELP_PAGE_SHARING` naming its sharing reason. The file gives the page at `/help/<slug>` and its card on the indicator details page; [content/README.md](./content/README.md) describes the format. A unit test checks every content file has a sharing entry.
 - **Access**: if the metric is only for some user types (as PANSI is only for LAs), add a rule to `canAccessMetric` in `src/lib/permissions.ts`.
 
 ## 4. Show it on a page
@@ -184,12 +184,12 @@ A new page is added once, to its topic in `TOPICS` in `src/config/topics.ts`:
   const breadcrumbs = topicBreadcrumbs(TOPICS.futurePlanning);
   ```
 
-- **Indicator details page**: the card for the metric's help page is added in [step 3](#3-sharing-and-access).
+- **Indicator details page**: the card for the metric's help page comes from its content file, added in [step 3](#3-sharing-and-access).
 - **A new topic** also needs its own `subtopics` page and an entry in the menu (`src/components/common/service-name/ServiceName.tsx`).
 
 ## 6. Test it
 
-- **Unit tests**: `npm test` (use Node 24, e.g. `mise exec node@24.4.1 -- npm test`). The help page sharing test catches a help page without a sharing entry, and the type check catches an unknown metric id in a table.
+- **Unit tests**: `npm test` (use Node 24, e.g. `mise exec node@24.4.1 -- npm test`). The help page sharing test catches a help page without a sharing entry, the content test catches an incomplete content file, and the type check catches an unknown metric id in a table.
 - **Screenshot tests**: see [visual_tests/README.md](./visual_tests/README.md). They check each page's look, links and CSV downloads against fake data.
   - A new section on an existing page: run `npm run test:visual:update`, then check that only that page's new and changed files are in the diff.
   - A new page: add it to `PAGES` in `visual_tests/dataPages.spec.ts` (with a second entry if what it shows depends on the type of user) and record it the same way.

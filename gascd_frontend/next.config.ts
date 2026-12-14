@@ -37,6 +37,11 @@ const nextConfig: NextConfig = {
   },
   poweredByHeader: false,
   output: 'standalone',
+  // The content files are read when a page is requested, so they have to be
+  // copied into the standalone output
+  outputFileTracingIncludes: {
+    '/*': ['./content/**/*'],
+  },
   async redirects() {
     const basePath = process.env.BASE_PATH;
     if (!basePath) return [];
