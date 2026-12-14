@@ -93,11 +93,11 @@ Optional. Leave this section out if there are no definitions.
 
 The details are:
 
-| Field     | What it is                                                                                                 |
-| --------- | ---------------------------------------------------------------------------------------------------------- |
-| `title`   | The heading of the page                                                                                    |
-| `backUrl` | Where the "Back" link goes. A page in the service, starting with `/`                                       |
-| `index`   | The indicator's card on the "Data indicator details" page. Leave `index` out and the indicator has no card |
+| Field     | What it is                                                                                                                                                                           |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `title`   | The heading of the page                                                                                                                                                              |
+| `backUrl` | Where the "Back" link goes when the page is opened directly, for example from a bookmark. Otherwise it goes to the page the user came from. A page in the service, starting with `/` |
+| `index`   | The indicator's card on the "Data indicator details" page. Leave `index` out and the indicator has no card                                                                           |
 
 The fields of `index` are:
 

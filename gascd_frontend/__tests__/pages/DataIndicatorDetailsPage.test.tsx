@@ -4,6 +4,7 @@ import DataIndicatorDetailsPage from '../../app/(protected)/help/[slug]/page';
 const mockPathname = vi.fn(() => '/help/population-size');
 vi.mock('next/navigation', () => ({
   usePathname: () => mockPathname(),
+  useRouter: () => ({ back: vi.fn() }),
   notFound: () => {
     throw new Error('NEXT_NOT_FOUND');
   },
@@ -36,7 +37,7 @@ describe('data indicator details page', () => {
     expect(source).toHaveClass('govuk-link');
   });
 
-  it('links back to the page set in the content file', async () => {
+  it('links back to the page set in the content file when there is no previous page', async () => {
     await renderPage('children-in-need');
 
     expect(screen.getByRole('link', { name: 'Back' })).toHaveAttribute(
