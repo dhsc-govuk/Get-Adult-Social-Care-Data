@@ -35,6 +35,7 @@ const DataIndicatorDetailsPage = async ({ params }: Props) => {
       title={indicator.title}
       showLoginInformation={false}
       backURL={indicator.backUrl}
+      showBackLink
       currentPage={slug}
     >
       <DataIndicatorDetails
