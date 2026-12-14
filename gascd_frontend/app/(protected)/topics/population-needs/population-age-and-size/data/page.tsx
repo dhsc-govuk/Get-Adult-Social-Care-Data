@@ -501,14 +501,14 @@ export default function ProvisionAndOccupancyPage() {
         dataInfo={
           <>
             <p>
-              Find out how{' '}
+              Find out{' '}
               <a
                 href={withBasePath(METRICS.total_population.helpUrl)}
                 className="govuk-link"
               >
-                population size
-              </a>{' '}
-              is calculated.
+                how population size is calculated
+              </a>
+              .
             </p>
             <NhsPeerGroupDetails />
           </>
@@ -575,14 +575,14 @@ export default function ProvisionAndOccupancyPage() {
         dataInfo={
           <>
             <p>
-              Find out how{' '}
+              Find out{' '}
               <a
                 href={withBasePath(METRICS.perc_18_64.helpUrl)}
                 className="govuk-link"
               >
-                age group percentages
-              </a>{' '}
-              are calculated.
+                how age group percentages are calculated
+              </a>
+              .
             </p>
             <NhsPeerGroupDetails />
           </>

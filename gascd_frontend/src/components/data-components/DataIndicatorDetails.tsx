@@ -74,7 +74,9 @@ const DataIndicatorDetails: React.FC<Props> = ({
                 <dt className="govuk-summary-list__key">Sharing rules</dt>
                 <dd className="govuk-summary-list__value">
                   <p className="govuk-!-margin-top-0">
-                    <strong className={`govuk-tag ${sharing.tagModifier}`}>
+                    <strong
+                      className={`govuk-tag sharing-rules-tag ${sharing.tagModifier}`}
+                    >
                       {sharing.label}
                     </strong>
                   </p>

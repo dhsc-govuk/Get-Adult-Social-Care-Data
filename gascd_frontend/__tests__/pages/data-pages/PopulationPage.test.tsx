@@ -53,12 +53,12 @@ describe('PopulationPage', () => {
     expect(bodyTextElement).toBeInTheDocument();
 
     const helpLink = screen.getByRole('link', {
-      name: 'population size',
+      name: 'how population size is calculated',
     });
     expect(helpLink).toHaveAttribute('href', '/help/population-size');
 
     const ageHelpLink = screen.getByRole('link', {
-      name: 'age group percentages',
+      name: 'how age group percentages are calculated',
     });
     expect(ageHelpLink).toHaveAttribute('href', '/help/population-age');
 
