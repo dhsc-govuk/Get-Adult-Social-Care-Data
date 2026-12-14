@@ -301,7 +301,7 @@ export default function LAFundingPlanningPage() {
       </div>
 
       <DataBox
-        dataTitle="Estimated change in population with selected needs - trends over time"
+        dataTitle="Estimated change in population with selected needs – trends over time"
         dataInfo={
           <>
             <p className="govuk-body">
@@ -383,7 +383,7 @@ export default function LAFundingPlanningPage() {
                 tableref={tableref2}
                 filename="estimated_percentage_change_in_population_with_selected_health_conditions.csv"
                 xLabel=""
-                downloadType="Estimated percentage change in population with selected health conditions - trends over time"
+                downloadType="Estimated percentage change in population with selected health conditions – trends over time"
               />
             </>
           }

@@ -1,10 +1,9 @@
 ---
-title: Adult social care beds per 100,000 population
+title: Adult social care beds per 100,000 adult population
 backUrl: /topics/residential-care/provision-and-occupancy/data
 index:
   group: care-provision
   order: 1
-  label: Adult social care beds per 100,000 adult population
   sources: Capacity Tracker, Office for National Statistics
   updateFrequency: Daily updates
   limitationsApply: true
@@ -16,9 +15,9 @@ The total number of adult social care beds recorded by care providers across hea
 
 ## Source
 
-[Capacity Tracker (opens in new tab)](https://www.necsu.nhs.uk/digital-applications/capacity-tracker/)
+[Capacity Tracker from the Department of Health and Social Care (opens in new tab)](https://www.necsu.nhs.uk/digital-applications/capacity-tracker/)
 
-[Office for National Statistics (opens in new tab)](https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/populationestimatesforenglandandwales/mid2023)
+[Office for National Statistics (ONS) (opens in new tab)](https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/populationestimatesforenglandandwales/mid2023)
 
 ## Update frequency
 

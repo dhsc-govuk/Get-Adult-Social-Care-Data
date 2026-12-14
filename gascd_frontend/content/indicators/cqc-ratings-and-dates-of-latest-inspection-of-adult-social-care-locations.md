@@ -15,7 +15,7 @@ The latest overall rating and the date of the latest inspection for each active 
 
 ## Source
 
-[Care directory with filters from the Care Quality Commission (opens in new tab)](https://www.cqc.org.uk/about-us/transparency/using-cqc-data)
+[Care directory with filters from the Care Quality Commission (CQC) (opens in new tab)](https://www.cqc.org.uk/about-us/transparency/using-cqc-data)
 
 ## Update frequency
 

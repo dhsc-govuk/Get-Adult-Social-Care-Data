@@ -14,7 +14,7 @@ describe('DataIndicatorDetails', () => {
     expect(bodyTextElement).toBeInTheDocument();
 
     const firstLink = screen.getByRole('link', {
-      name: /Adult social care beds per 100,000 adult population - over time/i,
+      name: /Adult social care beds per 100,000 adult population – over time/i,
     });
 
     expect(firstLink).toBeInTheDocument();

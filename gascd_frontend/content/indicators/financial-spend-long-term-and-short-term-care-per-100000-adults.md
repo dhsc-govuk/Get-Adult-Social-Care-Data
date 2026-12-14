@@ -18,7 +18,7 @@ The total gross current expenditure on adult social care funded by local authori
 
 [Adult Social Care Finance Report from the Department of Health and Social Care (DHSC) (opens in new tab)](https://www.gov.uk/government/statistics/adult-social-care-finance-report-england-2024-to-2025/adult-social-care-finance-report-england-2024-to-2025)
 
-[Office for National Statistics (ONS) mid-year population estimates (opens in new tab)](https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/populationestimatesforenglandandwales/mid2023)
+[Office for National Statistics (ONS) (opens in new tab)](https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/populationestimatesforenglandandwales/mid2023)
 
 ## Update frequency
 

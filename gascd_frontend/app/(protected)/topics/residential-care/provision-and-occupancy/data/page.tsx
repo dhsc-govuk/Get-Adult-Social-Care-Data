@@ -1550,7 +1550,7 @@ export default function ProvisionAndOccupancyPage() {
         />
       </DataBox>
       <DataBox
-        dataTitle="Care home bed numbers - trends over time"
+        dataTitle="Care home bed numbers – trends over time"
         dataInfo={
           <p className="govuk-body">
             Find out{' '}
@@ -1837,7 +1837,7 @@ export default function ProvisionAndOccupancyPage() {
           url={METRICS.bedcount_per_hundred_thousand_adults_total.helpUrl}
         />
         <DataLinkCard
-          label="Adult social care beds per 100,000 adult population - over time"
+          label="Adult social care beds per 100,000 adult population – over time"
           sources="Capacity Tracker, Office for National Statistics"
           updateFrequency="Daily updates"
           limitations={true}

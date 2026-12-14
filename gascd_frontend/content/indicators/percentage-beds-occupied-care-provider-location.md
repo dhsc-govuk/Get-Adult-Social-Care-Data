@@ -9,7 +9,7 @@ The percentage of adult social care beds reported as currently occupied in a spe
 
 ## Source
 
-[Capacity Tracker (opens in new tab)](https://www.necsu.nhs.uk/digital-applications/capacity-tracker/)
+[Capacity Tracker from the Department of Health and Social Care (opens in new tab)](https://www.necsu.nhs.uk/digital-applications/capacity-tracker/)
 
 ## Update frequency
 

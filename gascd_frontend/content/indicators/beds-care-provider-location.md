@@ -9,7 +9,7 @@ The total number of adult social care beds in a specific care provider location.
 
 ## Source
 
-[Capacity Tracker (opens in new tab)](https://www.necsu.nhs.uk/digital-applications/capacity-tracker/)
+[Capacity Tracker from the Department of Health and Social Care (opens in new tab)](https://www.necsu.nhs.uk/digital-applications/capacity-tracker/)
 
 ## Update frequency
 
