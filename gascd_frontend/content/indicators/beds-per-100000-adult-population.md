@@ -16,7 +16,9 @@ The total number of adult social care beds recorded by care providers across hea
 
 ## Source
 
-[Capacity Tracker (opens in new tab)](https://www.necsu.nhs.uk/digital-applications/capacity-tracker/), [Office for National Statistics (opens in new tab)](https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/populationestimatesforenglandandwales/mid2023)
+[Capacity Tracker (opens in new tab)](https://www.necsu.nhs.uk/digital-applications/capacity-tracker/)
+
+[Office for National Statistics (opens in new tab)](https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/populationestimatesforenglandandwales/mid2023)
 
 ## Update frequency
 
