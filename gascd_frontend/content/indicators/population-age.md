@@ -15,7 +15,7 @@ The estimated percentage of individuals within the specified age group (for exam
 
 ## Source
 
-[Office for National Statistics population estimates for England and Wales (opens in new tab)](https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/populationestimatesforenglandandwales/mid2023)
+[Office for National Statistics (ONS) (opens in new tab)](https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/populationestimatesforenglandandwales/mid2023)
 
 ## Update frequency
 

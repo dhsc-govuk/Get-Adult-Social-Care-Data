@@ -15,7 +15,7 @@ The total number of care providers registered as adult social care providers wit
 
 ## Source
 
-[Care Directory from the CQC (opens in new tab)](https://www.cqc.org.uk/about-us/transparency/using-cqc-data)
+[Care directory with filters from the Care Quality Commission (CQC) (opens in new tab)](https://www.cqc.org.uk/about-us/transparency/using-cqc-data)
 
 ## Update frequency
 

@@ -16,7 +16,7 @@ The percentage of occupied beds, in relevant bed types, in care providers regist
 
 ## Source
 
-[Capacity Tracker (opens in new tab)](https://www.necsu.nhs.uk/digital-applications/capacity-tracker/)
+[Capacity Tracker from the Department of Health and Social Care (opens in new tab)](https://www.necsu.nhs.uk/digital-applications/capacity-tracker/)
 
 ## Update frequency
 

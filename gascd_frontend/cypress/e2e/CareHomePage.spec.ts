@@ -117,7 +117,7 @@ describe('Care Home pages exist and contain data', () => {
     cy.get('#textSummary-3').should('not.be.visible');
     cy.get('#table-3').should('not.be.visible');
 
-    cy.contains('Care home bed numbers - trends over time');
+    cy.contains('Care home bed numbers – trends over time');
 
     cy.get('a[href*="graph-4"]').click();
     cy.url().should('include', '#graph-4');

@@ -6,7 +6,7 @@ index:
   order: 4
   label: Households ‘deprived in 4 dimensions’
   sources: Office for National Statistics
-  updateFrequency: Updates every 10 years
+  updateFrequency: Updated every 10 years
   limitationsApply: false
 ---
 

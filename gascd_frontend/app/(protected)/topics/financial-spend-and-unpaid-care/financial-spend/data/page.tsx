@@ -1250,7 +1250,7 @@ export default function LAFundingPage() {
                 tableref={tableref3}
                 filename="funding_for_long_term_adult_social_care.csv"
                 xLabel=""
-                downloadType="LA funding for long-term adult social care for all age groups - trends over time"
+                downloadType="LA funding for long-term adult social care for all age groups – trends over time"
               />
             </>
           }

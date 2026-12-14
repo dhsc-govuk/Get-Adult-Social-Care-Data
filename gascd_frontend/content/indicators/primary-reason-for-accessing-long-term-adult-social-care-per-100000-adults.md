@@ -17,7 +17,7 @@ The number of people accessing long-term adult social care by primary support re
 
 [Adult Social Care Activity Report from Department of Health and Social Care (DHSC) (opens in new tab)](https://digital.nhs.uk/data-and-information/publications/statistical/adult-social-care-activity-and-finance-report)
 
-[Office for National Statistics (ONS) population estimates (opens in new tab)](https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/populationestimatesforenglandandwales/mid2023)
+[Office for National Statistics (ONS) (opens in new tab)](https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/populationestimatesforenglandandwales/mid2023)
 
 ## Update frequency
 
