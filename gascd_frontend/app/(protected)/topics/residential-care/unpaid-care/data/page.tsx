@@ -221,8 +221,9 @@ export default function UnpaidCarePage() {
               href={withBasePath(METRICS[UNPAID_CARE].helpUrl)}
               className="govuk-link"
             >
-              how unpaid care is measured.
-            </a>{' '}
+              how unpaid care is measured
+            </a>
+            .
           </p>
         }
         sharingMetricIds={demographicMetricIds}

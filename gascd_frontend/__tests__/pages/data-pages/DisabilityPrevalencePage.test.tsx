@@ -62,7 +62,7 @@ describe('DisabilityPrevalencePage', () => {
     expect(bodyTextElement).toBeInTheDocument();
 
     const disabilityHelpLink = screen.getByRole('link', {
-      name: 'disability prevalence',
+      name: 'how disability prevalence is calculated',
     });
     expect(disabilityHelpLink).toHaveAttribute(
       'href',
@@ -70,7 +70,7 @@ describe('DisabilityPrevalencePage', () => {
     );
 
     const learningDisabilityHelpLink = screen.getByRole('link', {
-      name: 'learning disability prevalence is calculated',
+      name: 'how learning disability prevalence is calculated',
     });
     expect(learningDisabilityHelpLink).toHaveAttribute(
       'href',
@@ -78,7 +78,7 @@ describe('DisabilityPrevalencePage', () => {
     );
 
     const healthHelpLink = screen.getByRole('link', {
-      name: 'people who reported bad or very bad health',
+      name: 'how people who reported bad or very bad health is calculated',
     });
     expect(healthHelpLink).toHaveAttribute(
       'href',
