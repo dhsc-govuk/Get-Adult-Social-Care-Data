@@ -122,3 +122,10 @@ ul.nobullet {
     }
   }
 }
+
+// The label in the "Sharing rules" row of a data indicator details page. As
+// above, lifts the 160px cap, so the label only wraps when the row is too
+// narrow to hold it on one line.
+.sharing-rules-tag {
+  max-width: none;
+}
