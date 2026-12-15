@@ -78,7 +78,7 @@ describe('DisabilityPrevalencePage', () => {
     );
 
     const healthHelpLink = screen.getByRole('link', {
-      name: 'how people who reported bad or very bad health is calculated',
+      name: 'how the percentage of people who reported bad or very bad health is calculated',
     });
     expect(healthHelpLink).toHaveAttribute(
       'href',

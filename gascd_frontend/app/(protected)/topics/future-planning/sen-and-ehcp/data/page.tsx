@@ -629,7 +629,7 @@ export default function SenAndEhcpPage() {
         dataTitle={
           <>
             Number of children and young people in England with an{' '}
-            <abbr title="Education, Health and Care Plan">EHCP</abbr> - trends
+            <abbr title="Education, Health and Care Plan">EHCP</abbr> – trends
             over time
           </>
         }

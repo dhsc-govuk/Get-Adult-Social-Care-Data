@@ -436,7 +436,8 @@ export default function DisabilityPrevalence() {
                 href={withBasePath(METRICS.perc_general_health.helpUrl)}
                 className="govuk-link"
               >
-                how people who reported bad or very bad health is calculated
+                how the percentage of people who reported bad or very bad health
+                is calculated
               </a>
               .
             </p>

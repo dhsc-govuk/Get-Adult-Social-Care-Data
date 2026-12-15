@@ -1087,8 +1087,8 @@ export default function ProvisionAndOccupancyPage() {
               href={withBasePath(METRICS.median_bed_count_total.helpUrl)}
               className="govuk-link"
             >
-              how number of adult social care beds in a care provider location
-              are calculated
+              how the number of adult social care beds in a care provider
+              location is calculated
             </a>
             .
           </p>
@@ -1271,7 +1271,7 @@ export default function ProvisionAndOccupancyPage() {
               className="govuk-link"
             >
               how the number of adult social care beds per 100,000 adult
-              population are calculated
+              population is calculated
             </a>
             .
             <NhsPeerGroupDetails />
@@ -1373,7 +1373,7 @@ export default function ProvisionAndOccupancyPage() {
               className="govuk-link"
             >
               how the number of adult social care beds per 100,000 adult
-              population are calculated
+              population is calculated
             </a>
             .
             <NhsPeerGroupDetails />
@@ -1490,7 +1490,7 @@ export default function ProvisionAndOccupancyPage() {
               className="govuk-link"
             >
               how the number of adult social care beds per 100,000 adult
-              population are calculated
+              population is calculated
             </a>
             .
             <NhsPeerGroupDetails />
