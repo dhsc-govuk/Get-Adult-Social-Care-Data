@@ -1082,14 +1082,15 @@ export default function ProvisionAndOccupancyPage() {
         dataTitle="Beds per care home"
         dataInfo={
           <p className="govuk-body-m">
-            Find out how{' '}
+            Find out{' '}
             <a
               href={withBasePath(METRICS.median_bed_count_total.helpUrl)}
               className="govuk-link"
             >
-              number of adult social care beds in a care provider location
-            </a>{' '}
-            are calculated.
+              how the number of adult social care beds in a care provider
+              location is calculated
+            </a>
+            .
           </p>
         }
       >
@@ -1146,16 +1147,17 @@ export default function ProvisionAndOccupancyPage() {
         dataTitle="Care home bed numbers"
         dataInfo={
           <>
-            Find out how{' '}
+            Find out{' '}
             <a
               href={withBasePath(
                 METRICS.bedcount_per_hundred_thousand_adults_total.helpUrl
               )}
               className="govuk-link"
             >
-              the number of adult social care beds per 100,000 adult population
-              is calculated.
+              how the number of adult social care beds per 100,000 adult
+              population is calculated
             </a>
+            .
             <NhsPeerGroupDetails />
           </>
         }
@@ -1261,16 +1263,17 @@ export default function ProvisionAndOccupancyPage() {
         dataTitle="Care home bed types"
         dataInfo={
           <>
-            Find out how{' '}
+            Find out{' '}
             <a
               href={withBasePath(
                 METRICS.bedcount_per_hundred_thousand_adults_total.helpUrl
               )}
               className="govuk-link"
             >
-              the number of adult social care beds per 100,000 adult population
-            </a>{' '}
-            are calculated.
+              how the number of adult social care beds per 100,000 adult
+              population is calculated
+            </a>
+            .
             <NhsPeerGroupDetails />
           </>
         }
@@ -1362,16 +1365,17 @@ export default function ProvisionAndOccupancyPage() {
         dataTitle="Care home bed types (grouped by bed type)"
         dataInfo={
           <>
-            Find out how{' '}
+            Find out{' '}
             <a
               href={withBasePath(
                 METRICS.bedcount_per_hundred_thousand_adults_total.helpUrl
               )}
               className="govuk-link"
             >
-              the number of adult social care beds per 100,000 adult population
-            </a>{' '}
-            are calculated.
+              how the number of adult social care beds per 100,000 adult
+              population is calculated
+            </a>
+            .
             <NhsPeerGroupDetails />
           </>
         }
@@ -1478,16 +1482,17 @@ export default function ProvisionAndOccupancyPage() {
         dataTitle="Care home bed types by group"
         dataInfo={
           <>
-            Find out how{' '}
+            Find out{' '}
             <a
               href={withBasePath(
                 METRICS.bedcount_per_hundred_thousand_adults_total.helpUrl
               )}
               className="govuk-link"
             >
-              the number of adult social care beds per 100,000 adult population
-            </a>{' '}
-            are calculated.
+              how the number of adult social care beds per 100,000 adult
+              population is calculated
+            </a>
+            .
             <NhsPeerGroupDetails />
           </>
         }
@@ -1545,7 +1550,7 @@ export default function ProvisionAndOccupancyPage() {
         />
       </DataBox>
       <DataBox
-        dataTitle="Care home bed numbers - trends over time"
+        dataTitle="Care home bed numbers – trends over time"
         dataInfo={
           <p className="govuk-body">
             Find out{' '}
@@ -1641,14 +1646,14 @@ export default function ProvisionAndOccupancyPage() {
         dataTitle="Occupancy level per care home"
         dataInfo={
           <p className="govuk-body-m">
-            Find out how{' '}
+            Find out{' '}
             <a
               href={withBasePath(METRICS.median_occupancy_total.helpUrl)}
               className="govuk-link"
             >
-              occupancy level percentages
-            </a>{' '}
-            are calculated.
+              how occupancy level percentages are calculated
+            </a>
+            .
           </p>
         }
       >
@@ -1702,14 +1707,14 @@ export default function ProvisionAndOccupancyPage() {
         dataTitle="Occupancy levels"
         dataInfo={
           <>
-            Find out how{' '}
+            Find out{' '}
             <a
               href={withBasePath(METRICS.median_occupancy_total.helpUrl)}
               className="govuk-link"
             >
-              occupancy level percentages
-            </a>{' '}
-            are calculated.
+              how occupancy level percentages are calculated
+            </a>
+            .
             <NhsPeerGroupDetails />
           </>
         }
@@ -1832,7 +1837,7 @@ export default function ProvisionAndOccupancyPage() {
           url={METRICS.bedcount_per_hundred_thousand_adults_total.helpUrl}
         />
         <DataLinkCard
-          label="Adult social care beds per 100,000 adult population - over time"
+          label="Adult social care beds per 100,000 adult population – over time"
           sources="Capacity Tracker, Office for National Statistics"
           updateFrequency="Daily updates"
           limitations={true}

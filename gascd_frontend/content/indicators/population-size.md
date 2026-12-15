@@ -15,7 +15,7 @@ The estimated number of individuals living in the selected administrative area w
 
 ## Source
 
-[Office for National Statistics population estimates for England and Wales (opens in new tab)](https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/populationestimatesforenglandandwales/mid2023)
+[Office for National Statistics (ONS) (opens in new tab)](https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/populationestimatesforenglandandwales/mid2023)
 
 ## Update frequency
 

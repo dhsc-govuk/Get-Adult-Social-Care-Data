@@ -5,7 +5,7 @@ index:
   group: population-needs
   order: 5
   sources: Office for National Statistics
-  updateFrequency: Updates every 10 years
+  updateFrequency: Updated every 10 years
   limitationsApply: false
 ---
 

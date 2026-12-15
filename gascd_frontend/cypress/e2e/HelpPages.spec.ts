@@ -4,7 +4,7 @@ describe('Help pages exist and contain data', () => {
       {
         url: '/help/beds-per-100000-adult-population-over-time',
         heading:
-          'Adult social care beds per 100,000 adult population - over time',
+          'Adult social care beds per 100,000 adult population – over time',
       },
       {
         url: '/help/beds-per-100000-adult-population',

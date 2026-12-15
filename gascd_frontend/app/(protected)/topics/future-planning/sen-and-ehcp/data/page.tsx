@@ -378,7 +378,7 @@ export default function SenAndEhcpPage() {
       </div>
 
       <DataBox
-        dataTitle="Number of pupils with SEN support - trends over time"
+        dataTitle="Number of pupils with SEN support – trends over time"
         dataInfo={<p className="govuk-body">Find out {senSupportHelpLink}.</p>}
       >
         <DataTabs
@@ -433,7 +433,7 @@ export default function SenAndEhcpPage() {
                 tableref={numSenOverTimeTable}
                 filename="number_of_pupils_with_sen_support_over_time.csv"
                 xLabel=""
-                downloadType="Number of pupils with SEN support - trends over time"
+                downloadType="Number of pupils with SEN support – trends over time"
               />
             </>
           }
@@ -441,7 +441,7 @@ export default function SenAndEhcpPage() {
       </DataBox>
 
       <DataBox
-        dataTitle={`Number of pupils with SEN support - by age${byAgeYear ? ` (${byAgeYear})` : ''}`}
+        dataTitle={`Number of pupils with SEN support – by age${byAgeYear ? ` (${byAgeYear})` : ''}`}
         dataInfo={<p className="govuk-body">Find out {senSupportHelpLink}.</p>}
       >
         <DataTabs
@@ -490,7 +490,7 @@ export default function SenAndEhcpPage() {
                 tableref={numSenByAgeTable}
                 filename="number_of_pupils_with_sen_support_by_age.csv"
                 xLabel=""
-                downloadType="Number of pupils with SEN support - by age"
+                downloadType="Number of pupils with SEN support – by age"
               />
             </>
           }
@@ -498,7 +498,7 @@ export default function SenAndEhcpPage() {
       </DataBox>
 
       <DataBox
-        dataTitle="Percentage of pupils with SEN support - trends over time"
+        dataTitle="Percentage of pupils with SEN support – trends over time"
         dataInfo={
           <p className="govuk-body">Find out {percSenSupportHelpLink}.</p>
         }
@@ -556,7 +556,7 @@ export default function SenAndEhcpPage() {
                 tableref={percSenOverTimeTable}
                 filename="percentage_of_pupils_with_sen_support_over_time.csv"
                 xLabel=""
-                downloadType="Percentage of pupils with SEN support - trends over time"
+                downloadType="Percentage of pupils with SEN support – trends over time"
               />
             </>
           }
@@ -564,7 +564,7 @@ export default function SenAndEhcpPage() {
       </DataBox>
 
       <DataBox
-        dataTitle={`Percentage of pupils with SEN support - by age${byAgeYear ? ` (${byAgeYear})` : ''}`}
+        dataTitle={`Percentage of pupils with SEN support – by age${byAgeYear ? ` (${byAgeYear})` : ''}`}
         dataInfo={
           <p className="govuk-body">Find out {percSenSupportHelpLink}.</p>
         }
@@ -618,7 +618,7 @@ export default function SenAndEhcpPage() {
                 tableref={percSenByAgeTable}
                 filename="percentage_of_pupils_with_sen_support_by_age.csv"
                 xLabel=""
-                downloadType="Percentage of pupils with SEN support - by age"
+                downloadType="Percentage of pupils with SEN support – by age"
               />
             </>
           }
@@ -629,7 +629,7 @@ export default function SenAndEhcpPage() {
         dataTitle={
           <>
             Number of children and young people in England with an{' '}
-            <abbr title="Education, Health and Care Plan">EHCP</abbr> - trends
+            <abbr title="Education, Health and Care Plan">EHCP</abbr> – trends
             over time
           </>
         }
@@ -686,7 +686,7 @@ export default function SenAndEhcpPage() {
                 tableref={numEhcpOverTimeTable}
                 filename="number_of_children_and_young_people_with_an_ehcp_over_time.csv"
                 xLabel=""
-                downloadType="Number of children and young people with an EHCP - trends over time"
+                downloadType="Number of children and young people with an EHCP – trends over time"
               />
             </>
           }
@@ -697,7 +697,7 @@ export default function SenAndEhcpPage() {
         dataTitle={
           <>
             Number of children and young people in England with an{' '}
-            <abbr title="Education, Health and Care Plan">EHCP</abbr> - by age
+            <abbr title="Education, Health and Care Plan">EHCP</abbr> – by age
             {byAgeYear ? ` (${byAgeYear})` : ''}
           </>
         }
@@ -751,7 +751,7 @@ export default function SenAndEhcpPage() {
                 tableref={numEhcpByAgeTable}
                 filename="number_of_children_and_young_people_with_an_ehcp_by_age.csv"
                 xLabel=""
-                downloadType="Number of children and young people with an EHCP - by age"
+                downloadType="Number of children and young people with an EHCP – by age"
               />
             </>
           }

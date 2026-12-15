@@ -492,7 +492,7 @@ export const METRICS = {
 
   dementia_qof_prevalence: {
     label:
-      'Dementia prevalence - all ages, as a proportion of people registered at GP practices',
+      'Dementia prevalence – all ages, as a proportion of people registered at GP practices',
     format: 'percentage',
     source: SOURCES.fingertips,
     helpUrl: '/help/dementia-prevalence',

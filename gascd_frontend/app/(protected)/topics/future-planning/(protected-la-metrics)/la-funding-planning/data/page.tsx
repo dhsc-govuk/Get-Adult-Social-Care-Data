@@ -229,14 +229,15 @@ export default function LAFundingPlanningPage() {
         dataInfo={
           <>
             <p className="govuk-body">
-              Find out how{' '}
+              Find out{' '}
               <a
                 href={withBasePath(
                   METRICS.pansi_pred_pop_early_dem_aged_30_64.helpUrl
                 )}
                 className="govuk-link"
               >
-                people aged 30-64 predicted to have early onset dementia
+                how the number of people aged 30-64 predicted to have early
+                onset dementia is calculated
               </a>
               ,{' '}
               <a
@@ -246,8 +247,8 @@ export default function LAFundingPlanningPage() {
                 )}
                 className="govuk-link"
               >
-                people aged 18-64 with a learning disability, predicted to
-                display challenging behaviour
+                how the number of people aged 18-64 with a learning disability,
+                predicted to display challenging behaviour, is calculated
               </a>{' '}
               and{' '}
               <a
@@ -256,9 +257,10 @@ export default function LAFundingPlanningPage() {
                 )}
                 className="govuk-link"
               >
-                people aged 18-64 predicted to have autistic spectrum disorders
-              </a>{' '}
-              are calculated.
+                how the number of people aged 18-64 predicted to have autistic
+                spectrum disorders is calculated
+              </a>
+              .
             </p>
           </>
         }
@@ -301,18 +303,19 @@ export default function LAFundingPlanningPage() {
       </div>
 
       <DataBox
-        dataTitle="Estimated change in population with selected needs - trends over time"
+        dataTitle="Estimated change in population with selected needs – trends over time"
         dataInfo={
           <>
             <p className="govuk-body">
-              Find out how{' '}
+              Find out{' '}
               <a
                 href={withBasePath(
                   METRICS.pansi_pred_pop_early_dem_aged_30_64.helpUrl
                 )}
                 className="govuk-link"
               >
-                people aged 30-64 predicted to have early onset dementia
+                how the number of people aged 30-64 predicted to have early
+                onset dementia is calculated
               </a>
               ,{' '}
               <a
@@ -322,8 +325,8 @@ export default function LAFundingPlanningPage() {
                 )}
                 className="govuk-link"
               >
-                people aged 18-64 with a learning disability, predicted to
-                display challenging behaviour
+                how the number of people aged 18-64 with a learning disability,
+                predicted to display challenging behaviour, is calculated
               </a>{' '}
               and{' '}
               <a
@@ -332,9 +335,10 @@ export default function LAFundingPlanningPage() {
                 )}
                 className="govuk-link"
               >
-                people aged 18-64 predicted to have autistic spectrum disorders
-              </a>{' '}
-              are calculated.
+                how the number of people aged 18-64 predicted to have autistic
+                spectrum disorders is calculated
+              </a>
+              .
             </p>
           </>
         }
@@ -383,7 +387,7 @@ export default function LAFundingPlanningPage() {
                 tableref={tableref2}
                 filename="estimated_percentage_change_in_population_with_selected_health_conditions.csv"
                 xLabel=""
-                downloadType="Estimated percentage change in population with selected health conditions - trends over time"
+                downloadType="Estimated percentage change in population with selected health conditions – trends over time"
               />
             </>
           }

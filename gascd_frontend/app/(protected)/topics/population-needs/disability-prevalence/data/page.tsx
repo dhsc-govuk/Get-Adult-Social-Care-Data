@@ -431,14 +431,15 @@ export default function DisabilityPrevalence() {
         intro={
           <>
             <p className="govuk-body-m">
-              Find out how{' '}
+              Find out{' '}
               <a
                 href={withBasePath(METRICS.perc_general_health.helpUrl)}
                 className="govuk-link"
               >
-                people who reported bad or very bad health
-              </a>{' '}
-              is calculated.
+                how the percentage of people who reported bad or very bad health
+                is calculated
+              </a>
+              .
             </p>
           </>
         }
@@ -485,14 +486,14 @@ export default function DisabilityPrevalence() {
               condition, or illness that limits day-to-day activities.
             </p>
             <p className="govuk-body-m">
-              Find out how{' '}
+              Find out{' '}
               <a
                 href={withBasePath(METRICS.perc_population_disability.helpUrl)}
                 className="govuk-link"
               >
-                disability prevalence
-              </a>{' '}
-              is calculated.
+                how disability prevalence is calculated
+              </a>
+              .
             </p>
           </>
         }
@@ -538,14 +539,14 @@ export default function DisabilityPrevalence() {
         intro={
           <>
             <p className="govuk-body-m">
-              Find out how{' '}
+              Find out{' '}
               <a
                 href={withBasePath(
                   METRICS.learning_disability_prevalence.helpUrl
                 )}
                 className="govuk-link"
               >
-                learning disability prevalence is calculated
+                how learning disability prevalence is calculated
               </a>
               .
             </p>
@@ -591,15 +592,15 @@ export default function DisabilityPrevalence() {
         dataInfo={
           <>
             <p className="govuk-body-m">
-              Find out how{' '}
+              Find out{' '}
               <a
                 href={withBasePath(
                   METRICS.learning_disability_support_18_and_over.helpUrl
                 )}
                 className="govuk-link"
               >
-                primary reason for people to access long-term adult social care
-                is calculated.
+                how primary reason for people to access long-term adult social
+                care is calculated
               </a>
               .
             </p>
@@ -686,7 +687,7 @@ export default function DisabilityPrevalence() {
         dataInfo={
           <>
             <p className="govuk-body-m">
-              Find out how{' '}
+              Find out{' '}
               <a
                 href={withBasePath(
                   METRICS.learning_disability_support_18_and_over_per100k_adults
@@ -694,8 +695,8 @@ export default function DisabilityPrevalence() {
                 )}
                 className="govuk-link"
               >
-                primary reason for people to access long-term adult social care
-                per 100,000 adults is calculated
+                how primary reason for people to access long-term adult social
+                care per 100,000 adults is calculated
               </a>
               .
             </p>

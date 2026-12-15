@@ -35,6 +35,14 @@ describe('Layout', () => {
     expect(backlink).toBeInTheDocument();
   });
 
+  it('Uses the back URL when there is no previous page to go back to', () => {
+    render(<Layout title="My test page" backURL="/myback" showBackLink />);
+    expect(screen.getByRole('link', { name: 'Back' })).toHaveAttribute(
+      'href',
+      '/myback'
+    );
+  });
+
   it('Renders a footer link to the terms of use', () => {
     render(<Layout title="My test page" />);
     const termsOfUse = screen.getByRole('link', {

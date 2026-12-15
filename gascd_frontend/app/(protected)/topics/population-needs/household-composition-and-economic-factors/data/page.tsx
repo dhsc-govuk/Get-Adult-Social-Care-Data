@@ -390,6 +390,7 @@ export default function ProvisionAndOccupancyPage() {
                 how the percentage of one-person households where the person is
                 aged 65 or over is calculated
               </a>
+              .
             </p>
           </>
         }

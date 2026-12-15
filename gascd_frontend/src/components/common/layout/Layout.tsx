@@ -81,16 +81,16 @@ const Layout: React.FC<Props> = ({
             {breadcrumbs && <Breadcrumbs breadcrumbs={breadcrumbs} />}
           </div>
         </div>
-        {backURL && (
+        {backURL && !showBackLink && (
           <div className="backlink-wrapper">
             <a href={withBasePath(backURL)} className="govuk-back-link">
               Back
             </a>
           </div>
         )}
-        {!backURL && showBackLink && (
+        {showBackLink && (
           <div className="backlink-wrapper">
-            <BackLink />
+            <BackLink fallbackURL={backURL} />
           </div>
         )}
         <main
