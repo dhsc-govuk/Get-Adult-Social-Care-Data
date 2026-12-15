@@ -1,21 +1,12 @@
-import fs from 'fs';
-import path from 'path';
 import {
   HELP_PAGE_SHARING,
   SHARING_REASONS,
   getSharingForHelpPage,
 } from '@/data/sharingCategories';
+import { getIndicatorSlugs } from '@/lib/content';
 
-const HELP_DIR = path.join(process.cwd(), 'app', '(protected)', 'help');
-
-// Details pages that deliberately carry no sharing label
-const NOT_AN_INDICATOR = ['smart-insights'];
-
-const helpPageSlugs = fs
-  .readdirSync(HELP_DIR, { withFileTypes: true })
-  .filter((entry) => entry.isDirectory())
-  .map((entry) => entry.name)
-  .filter((slug) => !NOT_AN_INDICATOR.includes(slug));
+// One per content file in content/indicators
+const helpPageSlugs = getIndicatorSlugs();
 
 describe('help page sharing registry', () => {
   it('covers every data indicator details page', () => {

@@ -1,6 +1,5 @@
 import { render, screen } from '@testing-library/react';
 import DataIndicatorDetails from '@/components/data-components/DataIndicatorDetails';
-import SharingRulesTableRow from '@/components/data-components/SharingRulesTableRow';
 
 const mockPathname = vi.fn(() => '/help/percentage-beds-occupied');
 vi.mock('next/navigation', () => ({
@@ -10,11 +9,11 @@ vi.mock('next/navigation', () => ({
 const details = () => (
   <DataIndicatorDetails
     title="Percentage of adult social care beds occupied"
-    whatThisMeasures={<p>What this measures</p>}
-    source={<p>Capacity Tracker</p>}
-    updateFrequency="Daily"
-    methodology={<p>Methodology</p>}
-    limitations={<p>Limitations</p>}
+    whatThisMeasures="<p>What this measures</p>"
+    source="<p>Capacity Tracker</p>"
+    updateFrequency="<p>Daily</p>"
+    methodology="<p>Methodology</p>"
+    limitations="<p>Limitations</p>"
   />
 );
 
@@ -68,29 +67,5 @@ describe('DataIndicatorDetails sharing rules row', () => {
       expect.stringContaining('not-a-real-indicator')
     );
     warn.mockRestore();
-  });
-});
-
-describe('SharingRulesTableRow', () => {
-  it('renders the row for a table based details page', () => {
-    mockPathname.mockReturnValue(
-      '/help/number-people-receiving-care-from-community-social-care-provider'
-    );
-
-    render(
-      <table>
-        <tbody>
-          <SharingRulesTableRow />
-        </tbody>
-      </table>
-    );
-
-    const row = screen.getByTestId('sharing-rules-row');
-    expect(row.textContent).toContain('Sharing rules');
-    expect(row.textContent).toContain('Share at your own discretion');
-    expect(row.textContent).toContain(
-      'You can only share data externally where it was provided by your organisation.'
-    );
-    expect(row.textContent).toContain('only share data at care provider level');
   });
 });

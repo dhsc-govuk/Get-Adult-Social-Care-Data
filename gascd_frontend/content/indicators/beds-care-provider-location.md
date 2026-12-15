@@ -1,0 +1,55 @@
+---
+title: Number of adult social care beds in care provider location
+backUrl: /topics/residential-care/provision-and-occupancy/data
+---
+
+## What this measures
+
+The total number of adult social care beds in a specific care provider location.
+
+## Source
+
+[Capacity Tracker (opens in new tab)](https://www.necsu.nhs.uk/digital-applications/capacity-tracker/)
+
+## Update frequency
+
+Daily
+
+## Methodology
+
+The data reflects the number of beds recorded by care providers. 'Beds' refers to adult social care beds in care providers registered with the Care Quality Commission (CQC) and includes the following categories:
+
+- dementia nursing
+- general residential
+- learning disability residential
+- YPD - young physically disabled
+- mental health nursing
+- learning disability nursing
+- dementia residential
+- transitional
+- mental health residential
+- general nursing
+
+The data covers both self-funded and local authority-funded beds.
+
+Care providers registered with the CQC must update this information at least monthly using the Capacity Tracker tool. The mandated reporting period is between the 8th and 14th every month, or the next working day if the 14th falls on a weekend or holiday.
+
+The median bed count is the middle value when all bed counts are arranged from smallest to largest. The median is calculated for the local authority, region, and England.
+
+Small number suppression is applied. If a care provider location has a bed count fewer than 6, the value is shown as 0. Care provider locations in the Isles of Scilly are excluded from all aggregated values.
+
+## Limitations
+
+Care providers may update their Capacity Tracker data at different times outside the reporting period.
+
+As a result, the data does not provide a snapshot of all providers at the same time. It reflects the most recent information available when the data was retrieved.
+
+The data is self-reported and not independently verified.
+
+When adult social care beds are vacant, they can be used flexibly across a range of bed types. We are exploring ways to reflect this in the data.
+
+The current bed types are not clearly defined and may be interpreted differently by care providers submitting data. To improve consistency, we are working with Capacity Tracker to explore whether more detailed bed descriptions can be provided.
+
+## Data definitions
+
+Refer to the Limitations section for details about work relating to bed type descriptions.
