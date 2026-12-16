@@ -8,8 +8,8 @@ import { renderMarkdown } from '@/lib/markdown';
  * indicator details pages and the legal pages so it can be edited without
  * changing code. See content/README.md for the file format.
  *
- * Every file is checked as it is read. The build and the unit tests read them
- * all (`checkAllContent`), so an incomplete file fails the build rather than
+ * Every file is checked as it is read. The unit tests read them all
+ * (`checkAllContent`), so an incomplete file fails the tests rather than
  * showing a broken page.
  */
 
@@ -284,7 +284,7 @@ export const getPageContent = (name: PageName): string => {
 
 /**
  * Reads and renders every content file, throwing at the first problem. Run by
- * the build (see `app/(protected)/help/[slug]/page.tsx`) and the unit tests.
+ * the unit tests.
  */
 export const checkAllContent = (): void => {
   const indicators = getAllIndicators();

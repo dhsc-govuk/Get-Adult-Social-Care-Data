@@ -133,5 +133,5 @@ When the text of a legal page changes, update its "Last updated" or "last review
 ## For developers
 
 - `src/lib/content.ts` reads and checks the files. `src/lib/markdown.ts` renders Markdown with GOV.UK classes.
-- Every file is checked by `npm run build` and by the unit tests (`__tests__/lib/content.test.ts`), so an incomplete file fails the build.
+- Every file is checked by the unit tests (`__tests__/lib/content.test.ts`), so an incomplete file fails the tests.
 - `app/(protected)/help/[slug]/page.tsx` is the one template for every indicator page.

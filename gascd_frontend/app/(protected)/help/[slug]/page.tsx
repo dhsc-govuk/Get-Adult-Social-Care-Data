@@ -1,20 +1,11 @@
 import { notFound } from 'next/navigation';
 import Layout from '@/components/common/layout/Layout';
 import DataIndicatorDetails from '@/components/data-components/DataIndicatorDetails';
-import { checkAllContent, getIndicator } from '@/lib/content';
+import { getIndicator } from '@/lib/content';
 import { renderMarkdown } from '@/lib/markdown';
 
 type Props = {
   params: Promise<{ slug: string }>;
-};
-
-/**
- * Next.js calls this once, during the build, so an incomplete content file
- * fails the build. No page is built ahead of time: each needs a signed in user.
- */
-export const generateStaticParams = () => {
-  checkAllContent();
-  return [];
 };
 
 // Paragraph spacing for text inside a summary list value
