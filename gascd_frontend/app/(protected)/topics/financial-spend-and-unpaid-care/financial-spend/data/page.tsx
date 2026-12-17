@@ -42,6 +42,7 @@ import FilterSelectGroup from '@/components/filters/FilterSelectGroup';
 import { useFilterSync } from '@/components/filters/useFilterSync';
 import SectionControls from '@/components/data-components/SectionControls';
 import NhsPeerGroupDetails from '@/components/data-components/NhsPeerGroupDetails';
+import SourceNote from '@/components/common/source-note/SourceNote';
 import { cloneDeep } from 'lodash';
 import { METRICS, MetricId, SOURCES } from '@/config/metrics';
 import { locationValues } from '@/helpers/locationComparison';
@@ -1211,7 +1212,10 @@ export default function LAFundingPage() {
                   />
                 </div>
               )) || <p>Loading graph</p>}
-              <p className="govuk-body">{`Source: ${SOURCES.ascFinanceReport}`}</p>
+              <p className="govuk-body">
+                Source: {SOURCES.ascFinanceReport}
+                <SourceNote source={SOURCES.ascFinanceReport} />
+              </p>
             </>
           }
           table={

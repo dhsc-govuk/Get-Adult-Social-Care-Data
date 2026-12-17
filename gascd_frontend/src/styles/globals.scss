@@ -129,3 +129,11 @@ ul.nobullet {
 .sharing-rules-tag {
   max-width: none;
 }
+
+// A note on known errors in a source's data, on its own line under the source
+.source-note {
+  @include govuk-font($size: 16);
+  display: block;
+  margin-top: govuk-spacing(1);
+  font-style: italic;
+}

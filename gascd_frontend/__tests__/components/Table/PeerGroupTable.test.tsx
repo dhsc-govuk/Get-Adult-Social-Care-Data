@@ -3,6 +3,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import React from 'react';
 import PeerGroupTable from '@/components/tables/PeerGroupTable';
 import { PeerGroupData } from '@/components/charts/peer-group/types';
+import { SOURCE_NOTES, SOURCES } from '@/config/metrics';
 
 const peerData: PeerGroupData = {
   localAuthorityPeers: [
@@ -172,6 +173,15 @@ describe('PeerGroupTable', () => {
         'Source: Population estimates from the Office for National Statistics (ONS)'
       )
     ).toBeInTheDocument();
+  });
+
+  it("shows a source's note under the source line", () => {
+    render(<PeerGroupTable {...props} source={SOURCES.ascFinanceReport} />);
+    expect(
+      screen.getByText(`Source: ${SOURCES.ascFinanceReport}`, { exact: false })
+    ).toContainElement(
+      screen.getByText(`Please note: ${SOURCE_NOTES[SOURCES.ascFinanceReport]}`)
+    );
   });
 
   it('shows one whole-region row when the region is the comparator', () => {

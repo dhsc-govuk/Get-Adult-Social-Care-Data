@@ -36,6 +36,21 @@ export const SOURCES = {
     'Capacity Tracker from the Department of Health and Social Care (DHSC) & population estimates from ONS',
 } as const;
 
+const ACTIVITY_DATA_NOTE =
+  'There are errors affecting data submitted by some local authorities published in the 2024 to 2025 activity report. Some local authorities have resubmitted their 2024 to 2025 data to correct these errors. These corrections may affect all metrics, primarily at local authority level. The impact on England-level aggregates is minimal. We intend to update this metric with the corrected figures once published.';
+
+const FINANCE_DATA_NOTE =
+  'Errors have been identified in Nottinghamshire’s 2025 to 2026 ASC-FR data. The full extent of these errors is still under investigation, but they are known to affect some England-level totals. Users should treat affected figures with caution until corrected data are published, expected in the first quarter of 2027. A full statement providing further details is available on the ASC-FR publication page.';
+
+// Notes on known errors in a source's data, shown under its source line. The
+// same wording is in the "Limitations" of the data indicator pages (content/).
+export const SOURCE_NOTES: Record<string, string> = {
+  [SOURCES.ascActivityReport]: ACTIVITY_DATA_NOTE,
+  [SOURCES.ascActivityFinanceWithOnsPopulation]: ACTIVITY_DATA_NOTE,
+  [SOURCES.ascFinanceReport]: FINANCE_DATA_NOTE,
+  [SOURCES.ascFinanceReportWithOnsPopulation]: FINANCE_DATA_NOTE,
+};
+
 export type MetricFormat = 'number' | 'percentage' | 'currency';
 
 export type MetricConfig = {

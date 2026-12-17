@@ -4,6 +4,7 @@ import { getPeerChartRows } from '@/components/charts/peer-group/peerChartRows';
 import { NHS_PEER_GROUP_AVERAGE_LABEL } from '@/components/charts/peer-group/constants';
 import { PeerGroupData } from '@/components/charts/peer-group/types';
 import { METRICS, metricFormat, MetricId } from '@/config/metrics';
+import SourceNote from '@/components/common/source-note/SourceNote';
 
 type SortColumn = 'area' | 'value';
 type SortDirection = 'ascending' | 'descending';
@@ -238,7 +239,10 @@ const PeerGroupTable: React.FC<PeerGroupTableProps> = ({
         {sort.direction})
       </div>
       {children}
-      <p className="govuk-body">Source: {source}</p>
+      <p className="govuk-body">
+        Source: {source}
+        <SourceNote source={source} />
+      </p>
     </div>
   );
 };

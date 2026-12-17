@@ -3,6 +3,7 @@ import React, { Ref } from 'react';
 import { Indicator } from '@/data/interfaces/Indicator';
 import TableService from '@/services/Table/TableService';
 import { MetricRowProps, resolveMetricRows } from './metricRows';
+import SourceNote from '@/components/common/source-note/SourceNote';
 
 type DataTableProps = MetricRowProps & {
   caption?: React.ReactNode;
@@ -247,7 +248,10 @@ const SubCatergoryTable: React.FC<DataTableProps> = ({
         </table>
       </div>
       {children}
-      <p className="govuk-body govuk-!-margin-bottom-0">Source: {source}</p>
+      <p className="govuk-body govuk-!-margin-bottom-0">
+        Source: {source}
+        <SourceNote source={source} />
+      </p>
     </div>
   );
 };

@@ -38,4 +38,6 @@ Covers <abbr title="Local Authority">LA</abbr>-funded care only; excludes NHS-fu
 
 ## Limitations
 
+Errors have been identified in Nottinghamshire’s 2025 to 2026 ASC-FR data. The full extent of these errors is still under investigation, but they are known to affect some England-level totals. Users should treat affected figures with caution until corrected data are published, expected in the first quarter of 2027. A full statement providing further details is available on the ASC-FR publication page.
+
 These are absolute totals, so the level of spend reflects an authority’s size as much as its use of resources: the regional and national lines are averages per authority, so a larger authority will tend to sit above them and a smaller one below. This reflects size, not necessarily better or worse use of resources. Year-on-year changes are in cash terms and partly reflect rising prices and unit costs, not only changes in the number of people supported. Comparability over time can also be affected by changes in how authorities record and return data. Gross current expenditure excludes NHS income, including the Better Care Fund, which varies between authorities.

@@ -6,7 +6,7 @@ index:
   order: 11
   sources: NHS England, Office for National Statistics
   updateFrequency: Yearly updates
-  limitationsApply: false
+  limitationsApply: true
 ---
 
 ## What this measures
@@ -46,5 +46,7 @@ Primary support reason per 100,000 = (number of people receiving care due to the
 The population denominator is the total adult (18+) population.
 
 ## Limitations
+
+There are errors affecting data submitted by some local authorities published in the 2024 to 2025 activity report. Some local authorities have resubmitted their 2024 to 2025 data to correct these errors. These corrections may affect all metrics, primarily at local authority level. The impact on England-level aggregates is minimal. We intend to update this metric with the corrected figures once published.
 
 See data source for details.

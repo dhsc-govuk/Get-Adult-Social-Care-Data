@@ -40,6 +40,8 @@ Units: figures are shown in pounds (£) per 100,000 adults.
 
 ## Limitations
 
+Errors have been identified in Nottinghamshire’s 2025 to 2026 ASC-FR data. The full extent of these errors is still under investigation, but they are known to affect some England-level totals. Users should treat affected figures with caution until corrected data are published, expected in the first quarter of 2027. A full statement providing further details is available on the ASC-FR publication page.
+
 Standardising by adult population adjusts for authority size, but not for differences in need, such as age profile, deprivation, disability prevalence or local care market costs. Treat figures as a starting point for investigation, not a statement on value for money.
 
 The denominator is the total adult population, not people receiving care. The metric shows spend relative to population size, not spend per person supported.

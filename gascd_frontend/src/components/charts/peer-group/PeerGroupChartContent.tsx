@@ -35,7 +35,7 @@ interface PeerGroupChartContentProps {
   nhsPeerGroupAverageLabel?: string;
   valueSuffix: string;
   currency: boolean;
-  sourceText: string;
+  sourceText: React.ReactNode;
   // The figure behind each bar, by LA name, shown in brackets on hover
   barDetails?: Record<string, string>;
   xAxisRange?: [number, number];
