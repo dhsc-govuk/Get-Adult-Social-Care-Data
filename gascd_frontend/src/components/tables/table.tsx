@@ -3,6 +3,7 @@ import { Indicator } from '@/data/interfaces/Indicator';
 import TableService from '@/services/Table/TableService';
 import { COMPARATOR_AVERAGE_LOCATION_TYPE } from '@/components/charts/peer-group/constants';
 import { MetricRowProps, resolveMetricRows } from './metricRows';
+import SourceNote from '@/components/common/source-note/SourceNote';
 
 type DataTableProps = MetricRowProps & {
   caption?: React.ReactNode;
@@ -225,7 +226,10 @@ const DataTable: React.FC<DataTableProps> = ({
         </table>
       </div>
       {children}
-      <p className="govuk-body govuk-!-margin-bottom-0">Source: {source}</p>
+      <p className="govuk-body govuk-!-margin-bottom-0">
+        Source: {source}
+        <SourceNote source={source} />
+      </p>
     </div>
   );
 };

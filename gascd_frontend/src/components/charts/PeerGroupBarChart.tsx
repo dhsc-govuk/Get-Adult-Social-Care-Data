@@ -4,6 +4,7 @@ import PeerGroupChartContent from './peer-group/PeerGroupChartContent';
 import PeerGroupChartHeader from './peer-group/PeerGroupChartHeader';
 import { PeerGroupBarChartProps } from './peer-group/types';
 import { METRICS, metricFormat, MetricId } from '@/config/metrics';
+import SourceNote from '@/components/common/source-note/SourceNote';
 
 // Presentational: peer/custom-group data is fetched once at page level (see
 // peer-group/usePeerGroupData.ts) and shared with the Table and Download tabs.
@@ -77,7 +78,12 @@ const PeerGroupBarChart: React.FC<PeerGroupBarChartProps> = ({
           valueSuffix={format === 'percentage' ? '%' : ''}
           currency={format === 'currency'}
           sourceText={
-            sourceText ?? `Source: ${METRICS[metric as MetricId].source}`
+            sourceText ?? (
+              <>
+                Source: {METRICS[metric as MetricId].source}
+                <SourceNote source={METRICS[metric as MetricId].source} />
+              </>
+            )
           }
           barDetails={barDetails}
           xAxisRange={xAxisRange}
