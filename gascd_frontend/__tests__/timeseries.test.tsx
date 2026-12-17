@@ -143,7 +143,7 @@ describe('findDataGaps', () => {
 });
 
 describe('missingDataNote', () => {
-  it('says between which dates data is not available', () => {
+  it('explains the dotted line once, however many gaps there are', () => {
     const points = [
       { date: '2026-07-31', value: 10 },
       { date: '2026-08-01', value: null },
@@ -153,12 +153,12 @@ describe('missingDataNote', () => {
     ];
 
     expect(missingDataNote(points)).toBe(
-      'Data is not available between 31 July 2026 and 2 August 2026. Data is not available between 2 August 2026 and 4 August 2026.'
+      'Where data is not available, a dotted line shows this range on the chart.'
     );
   });
 
   it('is empty when nothing is missing', () => {
-    expect(missingDataNote([{ date: '2026-07-31', value: 10 }])).toBe('');
+    expect(missingDataNote([{ value: 10 }])).toBe('');
   });
 });
 

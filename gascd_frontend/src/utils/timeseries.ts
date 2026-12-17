@@ -1,5 +1,4 @@
 import { Indicator } from '@/data/interfaces/Indicator';
-import IndicatorService from '@/services/indicator/IndicatorService';
 
 export interface SeriesPoint {
   date: string;
@@ -103,16 +102,11 @@ export const findDataGaps = <T extends { value: number | null }>(
   return gaps;
 };
 
-/** Says between which dates a series has no data, or '' if it has no gaps */
-export const missingDataNote = (
-  points: { date: string; value: number | null }[]
-): string =>
-  findDataGaps(points)
-    .map(
-      ([from, to]) =>
-        `Data is not available between ${IndicatorService.formatDate(from.date)} and ${IndicatorService.formatDate(to.date)}.`
-    )
-    .join(' ');
+/** Explains the dotted line shown over gaps in a series, or '' if it has no gaps */
+export const missingDataNote = (points: { value: number | null }[]): string =>
+  findDataGaps(points).length
+    ? 'Where data is not available, a dotted line shows this range on the chart.'
+    : '';
 
 /**
  * Keeps the points in the last `months` months, counted back from the latest
