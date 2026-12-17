@@ -16,7 +16,7 @@ How a local authority’s gross current expenditure on long-term adult social ca
 
 ## Source
 
-[Adult Social Care Finance Report from the Department of Health and Social Care (opens in new tab)](https://www.gov.uk/government/statistics/adult-social-care-finance-report-england-2024-to-2025/adult-social-care-finance-report-england-2024-to-2025)
+[Adult Social Care Finance Report from the Department of Health and Social Care (opens in new tab)](https://www.gov.uk/government/statistics/adult-social-care-finance-report-england-2025-to-2026/adult-social-care-finance-report-england-2025-to-2026)
 
 ## Update frequency
 

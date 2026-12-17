@@ -16,7 +16,7 @@ The total gross current expenditure on long-term adult social care funded by loc
 
 ## Source
 
-[Adult Social Care Finance Report from the Department of Health and Social Care (DHSC) (opens in new tab)](https://www.gov.uk/government/statistics/adult-social-care-finance-report-england-2024-to-2025/adult-social-care-finance-report-england-2024-to-2025)
+[Adult Social Care Finance Report from the Department of Health and Social Care (DHSC) (opens in new tab)](https://www.gov.uk/government/statistics/adult-social-care-finance-report-england-2025-to-2026/adult-social-care-finance-report-england-2025-to-2026)
 
 [Office for National Statistics (ONS) (opens in new tab)](https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/populationestimatesforenglandandwales/mid2023)
 
